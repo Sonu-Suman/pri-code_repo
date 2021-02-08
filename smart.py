@@ -9,29 +9,37 @@ game_still_going = True
 # who wins or not
 winner = None
 
-# who current turns 
+# who current turns
 current_player = "X"
 
+# Display the board
 def display_board():
     print(board[0] + " | " + board[1] + " | " + board[2])
     print(board[3] + " | " + board[4] + " | " + board[5])
     print(board[6] + " | " + board[7] + " | " + board[8])
 
+# Play the game
 def play_game():
+    # Display the initial board
     display_board()
 
+    # While the game is still going
     while game_still_going:
         handle_turn(current_player)
 
+        # Check  the game if over
         check_if_game_over()
 
+        # Flip the other player
         flip_player()
 
+    # The game has ended
     if winner == "X" or winner == "O":
         print(winner, " wins!")
     else:
         print("This game is tie")
 
+# Handle the single player the arbiterary player
 def handle_turn(player):
     print(player, "'s turn!")
     position = input("Enter your position(1-9): ")
@@ -53,6 +61,7 @@ def handle_turn(player):
 
 
 def flip_player():
+    # set up the global variable
     global current_player
 
     # if current player is X, then changes to O
@@ -68,6 +77,7 @@ def check_if_game_over():
 
 
 def check_for_winner():
+    # set up the global variable
     global winner
 
     # check for row winner
@@ -90,6 +100,7 @@ def check_for_winner():
     return
 
 def check_row():
+    # Set up the global variable
     global game_still_going
 
     # check row1
@@ -111,10 +122,14 @@ def check_row():
     return
 
 def check_column():
+    # Set up the global variable
     global game_still_going
 
+    # check column 1
     column1 = (board[0] == board[3] == board[6] != "_")
+    # check column 2
     column2 = (board[1] == board[4] == board[7] != "_")
+    # check the column 3
     column3 = (board[2] == board[5] == board[8] != "_")
 
     if column1 or column2 or column3:
@@ -129,11 +144,15 @@ def check_column():
     return
 
 def check_diagonal():
+    # set up the global variable
     global game_still_going
 
+    # Check the diagonal 1
     diagonal1 = (board[0] == board[4] == board[8] != "_")
+    # Check the diagonal 2
     diagonal2 = (board[2] == board[4] == board[6] != "_")
 
+   # if diagonal 1 or diagonal 2 is prove then game is still going is false
     if diagonal1 or diagonal2:
         game_still_going = False
 
@@ -141,8 +160,10 @@ def check_diagonal():
         return board[2]
     elif diagonal1:
         return board[0]
-    return 
+    return
 
+# Check the board
+# if board is full then print game is drawn
 def check_if_tie():
     global game_still_going
 
@@ -150,4 +171,5 @@ def check_if_tie():
         game_still_going = False
     return
 
+# Play this game
 play_game()
