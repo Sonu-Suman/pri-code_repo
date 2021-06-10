@@ -76,11 +76,25 @@ logo_label1.image = logo1
 # Rules and Regulation text='Enter your watch hour hand position:
 T = tk.Text(frame1, height=25, width=70, fg='blue', bg='black', font=('Courier', 13))
 
-rules = """Sri Radhe Radhe \n
-           WELCOME!\n1). This is created by Suman kumar.\n\n2). This is beginning level of my problem solving project.
+
+
+rules = rules = """Sri Radhe Radhe \n
+           WELCOME!
+           \n1). This is created by Suman kumar.\n\n2). This is beginning level of my problem solving project.
            \n3). You wait I see you my next level idea and innovation.\n\n4). This is fully secure for everyone for privacy.
-           \n5). As we resume operations, considering the COVID-19 \n situation, different state governments have laid out their \n respective protocols for passengers arriving at their \n airports. Before you travel, make sure to read and \n understand the complete guidelines of the city/state you\n are travelling to and comply with the same so as to ease\n your travel plans. Click here to download the customer\n support guide for state-wise regulations updated as of\n 07th June, 2021. State-regulations are subject to change,\n please also visit the state government website for further details.
-           \n6). thank you for using this and also for reading this."""
+           \n5). As we resume operations, considering the COVID-19 
+  situation, different state governments have laid out their 
+  respective protocols for passengers arriving at their 
+  airports. Before you travel, make sure to read and 
+  understand the complete guidelines of the city/state you 
+  are travelling to and comply with the same so as to ease 
+  your travel plans. Click here to download the customer 
+  support guide for state-wise regulations updated as of 
+  07th June, 2021. State-regulations are subject to change, 
+  please also visit the state government website for further details.
+           \n6). Thank you for using this and also for reading this."""
+
+
 
 # Name of the logo and service
 l = tk.Label(frame1, text="Angle made by the hour hand\nand the minute hand at any given time.")
@@ -214,7 +228,8 @@ def Calculate():
         hour = int(int(e1.get()))
         minute = int(int(e2.get()))
         if 0 < hour <= 12 and 0 < minute <= 60:
-            result = (f'⁕ This is the angle between {hour} and {minute} \n\thands in degree ⇒ \t\t\t\t{calculateangle(hour, minute)} \n\n⁕ Total calculating time ⇒ \t\t\t\t\t{total}sec.')
+            result = result = (f'⁕ This is the angle between {hour} and {minute} \n\thands in degree ⇒ '
+                      f'\t\t\t\t{calculateangle(hour, minute)} \n\n⁕ Total calculating time ⇒ \t\t\t\t\t{total}sec.')
         else:
             result = "Your Outputs are wrong.\nPlease enter the right input!"
     except ValueError as e:
