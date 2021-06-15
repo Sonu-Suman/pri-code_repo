@@ -30,6 +30,13 @@ c.execute(f"INSERT INTO user VALUES ('{first_name}', '{last_name}', '{gmail}', '
 
 c.execute("SELECT * FROM user")
 
+
+# If you dont exicute row id but if need then, you run this command instead of
+
+"""
+c.execute("SELECT rowid, * FROM user")
+"""
+
 """
 1). If your find first one data from dataset. Then
 
