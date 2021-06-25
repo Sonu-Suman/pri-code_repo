@@ -68,7 +68,7 @@ frame2 = tk.Frame(root, bg="#ffd700")
 # For fist frame--------------------------------------------------------------------------------------------------------
 
 # Logo
-logo1 = Image.open('image/clock.png')
+logo1 = Image.open('C:/Users/HP/vscode/project/pri-code_repo/clock.png')
 logo1 = ImageTk.PhotoImage(logo1)
 logo_label1 = tk.Label(image=logo1)
 logo_label1.image = logo1
