@@ -182,12 +182,12 @@ def button_clean():
 # for entering input and lable
 L1 = tk.Label(frame2, text="Hour hand in integer(1-12).", bg="#ffd700")
 L1.config(font=('arial', 18, 'bold'))
-e1 = tk.Entry(frame2, width=12, fg='black', bg='#c0c0c0', text='Enter your watch hour hand position: ')
+e1 = tk.Entry(frame2, width=12, fg='black', bg='#c0c0c0')
 e1.config(font=('arial', 24, 'bold'))
 
 L2 = tk.Label(frame2, text="Minute hand in integer(1-60).", bg="#ffd700")
 L2.config(font=('arial', 18, 'bold'))
-e2 = tk.Entry(frame2, width=12, fg='blue', bg='#c0c0c0', text='Enter your watch minute hand position: ')
+e2 = tk.Entry(frame2, width=12, fg='blue', bg='#c0c0c0')
 e2.config(font=('arial', 24, 'bold'))
 
 T2 = tk.Text(frame2, height=13, width=49, fg='blue', bg='#FFFFB3', font=('Courier', 20, 'bold'))
