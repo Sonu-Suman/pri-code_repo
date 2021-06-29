@@ -47,13 +47,21 @@ t_t2 = time.time()
 # This is GUI page our app-------------------------------33333333####################################3333333333333333
 def msg1():
     if str(v.get()) == 'agree with our terms and conditions':
-        messagebox.showinfo('information', 'Hi!, \nAre you sure.')
+        if messagebox.askyesno('MESSAGE', 'Hi!, \nYou agree with our term and conditions..') > 0:
 
-        def next():
-            frame1.grid_forget()
-            frame2.grid()
 
-        next()
+
+            def next():
+                frame1.grid_forget()
+
+                # THIS IS NEW PAGE -------------------------------------------------------------------------------------
+
+                # THIS IS PREVIOUS PAGE --------------------------------------------------------------------------------
+                frame2.grid()
+
+            next()
+
+        # HERE is there something
 
 
 root = tk.Tk()
@@ -162,7 +170,7 @@ btnExit1.grid(row=4, column=0)
 
 def back():
     frame2.grid_forget()
-    frame2.grid()
+    frame1.grid()
 
 
 def button_clean():
