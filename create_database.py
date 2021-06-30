@@ -49,7 +49,11 @@ c.fetchmany(3)
 3). If you want be all access data from dataset, then
 
 c.fetchall()
+
 """
+
+# delete a row from dataset
+# c.execute("DELETE FROM user WHERE first_name=Lalu")
 
 for row in c.fetchall():
     if row[0] == 'suman':
