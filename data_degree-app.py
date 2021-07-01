@@ -374,33 +374,24 @@ frame8_Btn_Back1.grid(row=1, column=3, sticky=N + E + W + S, padx=27, pady=10)
 
 def sign_up():
 
-    def next4():
-        # Exit from frame number2
-        frame2.grid_forget()
-
-        # Enter in frame number 3
-        frame4.grid()
-
+    def add_one(first, last, email, password):
         # For database connection
         # ===========================START---------------------------
-        conn = sqlite3.connect('C:/Users/HP/PycharmProjects/pythonProject/users.db')
+        conn = sqlite3.connect('users.db')
 
         c = conn.cursor()
 
         # --------------------------------------FUNCTION END NOT CONNECTION-------------------------------
 
-        def add_one(first, last, email, password):
-            c.execute(f"INSERT INTO user VALUES (?,?,?,?)", (first, last, email, password))
-
-
-        add_one(frame4_e1.get(), frame2_e2.get(), frame4_e3.get(), frame4_e4.get())
+        c.execute(f"INSERT INTO user VALUES (?, ?, ?, ?)", (first, last, email, password))
 
         # ===================DATABASE CONNECTION CLOSE============================
         conn.commit()
+
+        messagebox.showinfo('Successful', 'You Successfully Registered!')
         conn.close()
 
-
-    next4()
+    add_one(frame4_e1.get(), frame4_e2.get(), frame4_e3.get(), frame4_e4.get())
 
     frame4_e1.delete(0, tk.END)
     frame4_e2.delete(0, tk.END)
@@ -496,6 +487,14 @@ def enter():
     frame2_e2.delete(0, tk.END)
 
 
+def sign_up_page():
+    # Exit from frame number2
+    frame2.grid_forget()
+
+    # Enter in frame number 3
+    frame4.grid()
+
+
 def next5():
     frame2.grid_forget()
 
@@ -531,7 +530,7 @@ label_u = Label(frame2, text='If your any information is wrong here, \n👈Then 
 
 label_u.grid(row=5, column=1, columnspan=2, padx=1, pady=20)
 
-frame2_Btn_signup = tk.Button(frame2, text='Sign Up', fg='blue', font=('arial', 12, 'bold'), command=sign_up, padx=10)
+frame2_Btn_signup = tk.Button(frame2, text='Sign Up', fg='blue', font=('arial', 12, 'bold'), command=sign_up_page, padx=10)
 frame2_Btn_update = tk.Button(frame2, text='Update', fg='blue', font=('arial', 12, 'bold'), command=next5)
 
 frame2_Btn_Next1.grid(row=3, column=3, sticky=N + E + W + S, padx=27, pady=15)
@@ -571,9 +570,7 @@ T2 = tk.Text(frame3, height=13, width=49, fg='blue', bg='#FFFFB3', font=('Courie
 
 # Button
 # Button for second page
-"""
-btnGet = tk.Button(frame2, padx=20, pady=6, text='Calculate', fg='green', command=Calculate)
-btnGet.config(font=('arial', 12, 'bold'))"""
+
 btnExit2 = tk.Button(frame3, text="EXIT", padx=20, pady=6, bg='#ffd700', fg='red', command=root.quit)
 btnExit2.config(font=('arial', 12, 'bold'))
 button_clear = tk.Button(frame3, text="Clear", padx=20, pady=6, bg='#ffd700', fg='red', command=button_clean)
@@ -636,4 +633,3 @@ btnGet.grid(row=3, column=1)
 
 # End od loop
 root.mainloop()
-
