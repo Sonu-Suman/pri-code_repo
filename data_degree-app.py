@@ -281,6 +281,7 @@ def enter7():
 
         # ===================DATABASE CONNECTION CLOSE============================
         conn.commit()
+        print(f'UPDATED INFORMATION: \n({frame8_e1.get()}, {frame8_e2.get()})')
 
         messagebox.showinfo('Successful', 'Updated Successfully!')
     else:
@@ -331,6 +332,7 @@ def enter8():
 
         # ===================DATABASE CONNECTION CLOSE============================
         conn.commit()
+        print(f'UPDATED INFORMATION: \n({frame8_e1.get()}, {frame8_e2.get()})')
 
         messagebox.showinfo('Successful', 'Updated Successfully!')
     else:
@@ -387,6 +389,7 @@ def sign_up():
 
         # ===================DATABASE CONNECTION CLOSE============================
         conn.commit()
+        print(f'NEW REGISTERED INFORMATION: \n({frame4_e1.get()}, {frame4_e2.get()}, {frame4_e3.get()}, {frame4_e4.get()})')
 
         messagebox.showinfo('Successful', 'You Successfully Registered!')
         conn.close()
