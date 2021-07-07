@@ -87,8 +87,8 @@ def add_product():
                       f"\nCustomer name :  {c_name_e1.get()}\nCustomer Phone Number :  {c_phone_e2.get()}" \
                       f"\n================================================================================================" \
                       f"\nPRODUCT\t\t\t\tQUANTITY\t\t\t\tPRICE\t\t\tAMOUNT" \
-                      f"\nNAME\n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------" \
-                      f"\n{pro_price2[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price2[3]} ₹\t\t\t    {pro_amount} ₹")
+                      f"\nNAME\t\t\t\t\t\t\t\t(in ₹)\t\t\t  (in ₹)\n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------" \
+                      f"\n{pro_price2[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price2[3]}\t\t\t    {pro_amount}")
 
             billing_window.insert(tk.END, result_bill)
         else:
