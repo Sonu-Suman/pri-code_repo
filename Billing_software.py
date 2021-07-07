@@ -7,6 +7,9 @@ import mysql.connector
 import string as s
 from random import *
 import os
+from tkinter import scrolledtext
+
+
 
 # ========================================FOR DATABASE=================================================================
 mydb = mysql.connector.connect(host='localhost', user='root', passwd='1234', database='customers')
@@ -18,7 +21,7 @@ mycursor = mydb.cursor()
 def database_call():
     mycursor.execute(f"SELECT * FROM stock WHERE p_id={p_code_e1.get()}")
     for i in mycursor.fetchall():
-        return i[3]
+        return i
 
 
 
@@ -66,13 +69,13 @@ def add_product():
     billing_window.delete("1.0", "end")
     try:
         pro_price2 = database_call()
-        pro_amount = int(pro_price2) * int(p_quantity_e3.get())
-        result_bill = (f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {dt}\t\t\t\t\t\t\t\t\t\t           Time : {odate}\nBill Number : {bill_no}" \
+        pro_amount = int(pro_price2[3]) * int(p_quantity_e3.get())
+        result_bill = (f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {dt}\t\t\t\t\t\t\t\t\t\t   Time : {odate}\nBill Number : {bill_no}" \
                       f"\nCustomer name :  {c_name_e1.get()}\nCustomer Phone Number :  {c_phone_e2.get()}" \
-                      f"\n==================================================================================================" \
+                      f"\n================================================================================================" \
                       f"\nPRODUCT\t\t\t\tQUANTITY\t\t\t\tPRICE\t\t\tAMOUNT" \
-                      f"\nNAME\n--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------" \
-                      f"\n{p_name_e2.get()}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price2} ₹\t\t\t     {pro_amount} ₹\n")
+                      f"\nNAME\n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------" \
+                      f"\n{pro_price2[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price2[3]} ₹\t\t\t   {pro_amount} ₹\n")
 
         billing_window.insert(tk.END, result_bill)
 
@@ -474,7 +477,7 @@ p_exit1 = Button(f2, text='EXIT', bg='cadet blue', fg='red', font=('arial', 14, 
 p_exit1.grid(row=7, column=1, sticky=E + S)
 
 # ----------------------------------------GENERATING BILL WINDOW-----------------------------------------------------
-billing_window = Text(f2, font=('arial', 12, 'bold'), bd=2, fg='black', bg='white', height=23, width=98, state=DISABLED)
+billing_window = scrolledtext.ScrolledText(f2, font=('arial', 12, 'bold'), wrap=tk.WORD, bd=2, fg='black', bg='white', height=23, width=96, state=DISABLED)
 billing_window.grid(row=1, rowspan=7, column=2, columnspan=3)
 
 title2 = Label(f2, text='Bill', bd=5, bg='light gray', fg='black', width=35, relief=GROOVE,
