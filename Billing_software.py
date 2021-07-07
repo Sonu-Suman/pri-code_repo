@@ -56,9 +56,20 @@ def bill_generate():
 
 # ==================================================NEXT ENTRY FOR PRODUCT==============================================
 def next_entry():
+    billing_window.config(state=NORMAL)
+    pro_price1 = database_call()
+    pro_amount = int(pro_price1[3]) * int(p_quantity_e3.get())
+    result_row = f"\n{pro_price1[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price1[3]} ₹\t\t\t    {pro_amount} ₹"
+
+    billing_window.insert(tk.END, result_row)
+
+
+    billing_window.config(state=DISABLED)
+
     p_quantity_e3.delete(0, tk.END)
     p_name_e2.delete(0, tk.END)
     p_code_e1.delete(0, tk.END)
+    
 
 
 
@@ -70,24 +81,26 @@ def add_product():
     try:
         pro_price2 = database_call()
         pro_amount = int(pro_price2[3]) * int(p_quantity_e3.get())
-        result_bill = (f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {dt}\t\t\t\t\t\t\t\t\t\t   Time : {odate}\nBill Number : {bill_no}" \
+
+        if int(pro_price2[2]) >= int(p_quantity_e3.get()):
+            result_bill = (f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {dt}\t\t\t\t\t\t\t\t\t\t   Time : {odate}\nBill Number : {bill_no}" \
                       f"\nCustomer name :  {c_name_e1.get()}\nCustomer Phone Number :  {c_phone_e2.get()}" \
                       f"\n================================================================================================" \
                       f"\nPRODUCT\t\t\t\tQUANTITY\t\t\t\tPRICE\t\t\tAMOUNT" \
                       f"\nNAME\n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------" \
-                      f"\n{pro_price2[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price2[3]} ₹\t\t\t   {pro_amount} ₹\n")
+                      f"\n{pro_price2[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price2[3]} ₹\t\t\t    {pro_amount} ₹")
 
-        billing_window.insert(tk.END, result_bill)
-
+            billing_window.insert(tk.END, result_bill)
+        else:
+            messagebox.showinfo('QUANTITY EXCESS', 'Your product quantity is high from our store!')
     except:
         messagebox.showerror("ERROR",
                              "Please You first type in customer details and product details section then you press ADD PRODUCT button!")
 
-    billing_window.config(state=DISABLED)
 
-
-
-
+    p_quantity_e3.delete(0, tk.END)
+    p_name_e2.delete(0, tk.END)
+    p_code_e1.delete(0, tk.END)
 
 
 
