@@ -56,13 +56,23 @@ def bill_generate():
 
 # ==================================================NEXT ENTRY FOR PRODUCT==============================================
 def next_entry():
+
     billing_window.config(state=NORMAL)
-    pro_price1 = database_call()
-    pro_amount = int(pro_price1[3]) * int(p_quantity_e3.get())
-    result_row = f"\n{pro_price1[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price1[3]} ₹\t\t\t    {pro_amount} ₹"
+    l = []
+    mycursor.execute("SELECT p_id FROM stock")
+    for i in mycursor.fetchall():
+        l.append(int(i[0]))
+    if int(p_code_e1.get()) in l:
+        pro_price1 = database_call()
+        pro_amount = int(pro_price1[3]) * int(p_quantity_e3.get())
+        if int(pro_price1[2]) >= int(p_quantity_e3.get()):
+            result_row = f"\n{pro_price1[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price1[3]}\t\t\t    {pro_amount}"
 
-    billing_window.insert(tk.END, result_row)
-
+            billing_window.insert(tk.END, result_row)
+        else:
+            messagebox.showinfo('QUANTITY EXCESS', 'Your product quantity is high from our store!')
+    else:
+        messagebox.showerror("PRODUCT CODE ERROR", "Please select right product code!")
 
     billing_window.config(state=DISABLED)
 
@@ -78,29 +88,43 @@ def add_product():
     billing_window.config(state=NORMAL)
 
     billing_window.delete("1.0", "end")
-    try:
-        pro_price2 = database_call()
-        pro_amount = int(pro_price2[3]) * int(p_quantity_e3.get())
+    l = []
+    mycursor.execute("SELECT p_id FROM stock")
+    for i in mycursor.fetchall():
+        l.append(int(i[0]))
+    if int(p_code_e1.get()) in l:
+        try:
+            pro_price2 = database_call()
+            pro_amount = int(pro_price2[3]) * int(p_quantity_e3.get())
 
-        if int(pro_price2[2]) >= int(p_quantity_e3.get()):
-            result_bill = (f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {dt}\t\t\t\t\t\t\t\t\t\t   Time : {odate}\nBill Number : {bill_no}" \
+            if int(pro_price2[2]) >= int(p_quantity_e3.get()):
+                result_bill = (f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {dt}\t\t\t\t\t\t\t\t\t\t   Time : {odate}\nBill Number : {bill_no}" \
                       f"\nCustomer name :  {c_name_e1.get()}\nCustomer Phone Number :  {c_phone_e2.get()}" \
                       f"\n================================================================================================" \
                       f"\nPRODUCT\t\t\t\tQUANTITY\t\t\t\tPRICE\t\t\tAMOUNT" \
                       f"\nNAME\t\t\t\t\t\t\t\t(in ₹)\t\t\t  (in ₹)\n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------" \
                       f"\n{pro_price2[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price2[3]}\t\t\t    {pro_amount}")
 
-            billing_window.insert(tk.END, result_bill)
-        else:
-            messagebox.showinfo('QUANTITY EXCESS', 'Your product quantity is high from our store!')
-    except:
-        messagebox.showerror("ERROR",
+                billing_window.insert(tk.END, result_bill)
+
+            else:
+                messagebox.showinfo('QUANTITY EXCESS', 'Your product quantity is high from our store!')
+
+        except:
+            messagebox.showerror("ERROR",
                              "Please You first type in customer details and product details section then you press ADD PRODUCT button!")
 
+    else:
+        messagebox.showerror("PRODUCT CODE ERROR", "Please select right product code!")
+
+
+    billing_window.config(state=DISABLED)
 
     p_quantity_e3.delete(0, tk.END)
     p_name_e2.delete(0, tk.END)
     p_code_e1.delete(0, tk.END)
+
+
 
 
 
