@@ -50,6 +50,16 @@ c.fetchmany(3)
 
 c.fetchall()
 
+
+
+
+mycursor.execute("INSERT INTO customer(date_time, name, phone_no, item_count, pcode_pquantity, amount) VALUES(NOW(), 'Ankit Kumar', 6204584349, 2, '{111: 2, 333: 4}', 210)")
+
+
+
+
+
+
 """
 
 # delete a row from dataset
