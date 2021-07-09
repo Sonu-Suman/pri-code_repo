@@ -23,3 +23,19 @@ for i in mycursor.fetchall():
         if int(match[0:3]) == 111:
             for i in [int(match[0:3]), int(match[5:7])]:
                 print(i)
+
+
+# HOW DO YOU APPEND PYTHON DICTIONARY IN MYSQL DATBASE IN A ONE COLUMN?
+
+su = 111
+n = 2
+
+pc_pq = {su: n}
+
+mycursor.execute(f"INSERT INTO customer(date_time, name, phone_no, item_count, pcode_pquantity, amount) VALUES(NOW(), 'Suman', 6204584349, 2, '{pc_pq}', 270)")
+
+
+
+
+db.commit()
+db.close()
