@@ -6,7 +6,15 @@ from tkinter import messagebox
 from PIL import ImageTk, Image
 import sqlite3
 
+
 t_t1 = time.time()
+
+
+# For database connection
+# ===========================START---------------------------
+conn = sqlite3.connect('users.db')
+
+c = conn.cursor()
 
 
 def calculateangle(hour, minute):
@@ -77,10 +85,11 @@ frame6 = tk.Frame(root, bg='cadet blue')
 frame7 = tk.Frame(root, bg='cadet blue')
 frame8 = tk.Frame(root, bg='cadet blue')
 
+
 # =====================================FIRST FRAME=====================================================================
 
 # Logo
-logo1 = Image.open('C:/Users/HP/PycharmProjects/pythonProject/image/clock.png')
+logo1 = Image.open('image/clock.png')
 logo1 = ImageTk.PhotoImage(logo1)
 logo_label1 = tk.Label(image=logo1)
 logo_label1.image = logo1
@@ -173,12 +182,6 @@ def update():
 
         frame5.grid()
 
-        # For database connection
-        # ===========================START---------------------------
-        conn = sqlite3.connect('C:/Users/HP/PycharmProjects/pythonProject/users.db')
-
-        c = conn.cursor()
-
         c.execute("SELECT * FROM user WHERE first_name=(?)", (frame5_e1.get(),))
 
         # --------------------------------------FUNCTION END NOT CONNECTION-------------------------------
@@ -193,9 +196,8 @@ def update():
                 next6()
 
 
-        # ===================DATABASE CONNECTION CLOSE============================
+        # ===================COMMIT IN DATABASE============================
         conn.commit()
-        conn.close()
 
     next5()
 
@@ -222,7 +224,8 @@ frame5_e1 = Entry(frame5, width=20, bd=3)
 frame5_e1.config(font=('arial', 25, 'bold'))
 frame5_e1.grid(row=1, column=1)
 
-frame5_Btn_enter = tk.Button(frame5, text='ENTER', bg='cadet blue', fg='white', font=('arial', 14, 'bold'), command=update, padx=15)
+frame5_Btn_enter = tk.Button(frame5, text='ENTER', bg='cadet blue', fg='white', font=('arial', 14, 'bold'),
+                             command=update, padx=15)
 frame5_Btn_enter.grid(row=1, column=2, sticky=N + E + W + S, padx=27, pady=10)
 
 # =================================FRAME 6 FOR VALUE UPDATE===========================================================
@@ -269,11 +272,6 @@ frame6_Btn_exit.grid(row=2, column=1, sticky=N + E + W + S, padx=30, pady=10)
 
 
 def enter7():
-    # For database connection
-    # ===========================START---------------------------
-    conn = sqlite3.connect('C:/Users/HP/PycharmProjects/pythonProject/users.db')
-
-    c = conn.cursor()
 
     # --------------------------------------FUNCTION END NOT CONNECTION-------------------------------
     if frame7_e1.get() == frame5_e1.get():
@@ -281,13 +279,11 @@ def enter7():
 
         # ===================DATABASE CONNECTION CLOSE============================
         conn.commit()
-        print(f'UPDATED INFORMATION: \n({frame8_e1.get()}, {frame8_e2.get()})')
+        print(f'UPDATED INFORMATION: \n({frame7_e1.get()}, {frame7_e2.get()})')
 
         messagebox.showinfo('Successful', 'Updated Successfully!')
     else:
-        messagebox.showerror('Error', f'Please Enter same name!\n\t{(frame8_e1.get()).upper()}!')
-
-    conn.close()
+        messagebox.showerror('Error', f'Please Enter same name!\n\t{(frame7_e1.get()).upper()}!')
 
     frame7_e1.delete(0, tk.END)
     frame7_e2.delete(0, tk.END)
@@ -306,7 +302,7 @@ frame7_e2.config(font=('arial', 24, 'bold'))
 frame7_e2.grid(row=1, column=2, pady=15)
 
 frame7_Btn_Entry1 = tk.Button(frame7, text='UPDATE', bg='cadet blue', fg='white', font=('arial', 14, 'bold'),
-                              command=enter7,padx=15)
+                              command=enter7, padx=15)
 
 frame7_Btn_Back1 = tk.Button(frame7, text='LOG IN Page!', bg='cadet blue', fg='black', font=('arial', 14, 'bold'),
                              command=back2, padx=15)
@@ -320,12 +316,6 @@ frame7_Btn_Back1.grid(row=1, column=3, sticky=N + E + W + S, padx=27, pady=10)
 
 
 def enter8():
-    # For database connection
-    # ===========================START---------------------------
-    conn = sqlite3.connect('C:/Users/HP/PycharmProjects/pythonProject/users.db')
-
-    c = conn.cursor()
-
     # --------------------------------------FUNCTION END NOT CONNECTION-------------------------------
     if frame8_e1.get() == frame5_e1.get():
         c.execute(f"UPDATE user SET password = {frame8_e2.get()} WHERE first_name = '{frame5_e1.get()}'")
@@ -338,8 +328,6 @@ def enter8():
     else:
         messagebox.showerror('Error', f'Please Enter same name!\n\t{(frame8_e1.get()).upper()}!')
 
-
-    conn.close()
 
     frame8_e1.delete(0, tk.END)
     frame8_e2.delete(0, tk.END)
@@ -377,12 +365,6 @@ frame8_Btn_Back1.grid(row=1, column=3, sticky=N + E + W + S, padx=27, pady=10)
 def sign_up():
 
     def add_one(first, last, email, password):
-        # For database connection
-        # ===========================START---------------------------
-        conn = sqlite3.connect('users.db')
-
-        c = conn.cursor()
-
         # --------------------------------------FUNCTION END NOT CONNECTION-------------------------------
 
         c.execute(f"INSERT INTO user VALUES (?, ?, ?, ?)", (first, last, email, password))
@@ -392,7 +374,6 @@ def sign_up():
         print(f'NEW REGISTERED INFORMATION: \n({frame4_e1.get()}, {frame4_e2.get()}, {frame4_e3.get()}, {frame4_e4.get()})')
 
         messagebox.showinfo('Successful', 'You Successfully Registered!')
-        conn.close()
 
     add_one(frame4_e1.get(), frame4_e2.get(), frame4_e3.get(), frame4_e4.get())
 
@@ -434,7 +415,7 @@ frame4_e4 = Entry(frame4, width=24, bd=3)
 frame4_e4.config(font=('arial', 24, 'bold'))
 frame4_e4.grid(row=3, column=2, pady=15)
 
-frame4_Btn_Entry1 = tk.Button(frame4, text='ENTER', bg='cadet blue', fg='white', font=('arial', 14, 'bold'),
+frame4_Btn_Entry1 = tk.Button(frame4, text='Sign up', bg='cadet blue', fg='white', font=('arial', 14, 'bold'),
                               command=sign_up, padx=15)
 
 frame4_Btn_Back1 = tk.Button(frame4, text='LOG IN Page!', bg='cadet blue', fg='black', font=('arial', 14, 'bold'),
@@ -449,12 +430,6 @@ frame4_Btn_Back1.grid(row=3, column=3, sticky=N + E + W + S, padx=27, pady=10)
 
 
 def enter():
-
-    # For database connection
-    # ===========================START---------------------------
-    conn = sqlite3.connect('C:/Users/HP/PycharmProjects/pythonProject/users.db')
-
-    c = conn.cursor()
 
     c.execute("SELECT * FROM user")
 
@@ -484,7 +459,6 @@ def enter():
     # You!")
 
     conn.commit()
-    conn.close()
 
     frame2_e1.delete(0, tk.END)
     frame2_e2.delete(0, tk.END)
@@ -529,11 +503,13 @@ label_s = Label(frame2, text='If you are not registered in DEGREE App, \nThen Yo
                 fg='gray')
 label_s.grid(row=0, column=1, columnspan=2, padx=1, pady=20)
 
-label_u = Label(frame2, text='If your any information is wrong here, \n👈Then You Click', font=('cursive', 12, 'bold'), fg='gray')
+label_u = Label(frame2, text='If your any information is wrong here, \n👈Then You Click', font=('cursive', 12, 'bold'),
+                fg='gray')
 
 label_u.grid(row=5, column=1, columnspan=2, padx=1, pady=20)
 
-frame2_Btn_signup = tk.Button(frame2, text='Sign Up', fg='blue', font=('arial', 12, 'bold'), command=sign_up_page, padx=10)
+frame2_Btn_signup = tk.Button(frame2, text='Sign Up', fg='blue', font=('arial', 12, 'bold'), command=sign_up_page,
+                              padx=10)
 frame2_Btn_update = tk.Button(frame2, text='Update', fg='blue', font=('arial', 12, 'bold'), command=next5)
 
 frame2_Btn_Next1.grid(row=3, column=3, sticky=N + E + W + S, padx=27, pady=15)
@@ -573,7 +549,9 @@ T2 = tk.Text(frame3, height=13, width=49, fg='blue', bg='#FFFFB3', font=('Courie
 
 # Button
 # Button for second page
-
+"""
+btnGet = tk.Button(frame2, padx=20, pady=6, text='Calculate', fg='green', command=Calculate)
+btnGet.config(font=('arial', 12, 'bold'))"""
 btnExit2 = tk.Button(frame3, text="EXIT", padx=20, pady=6, bg='#ffd700', fg='red', command=root.quit)
 btnExit2.config(font=('arial', 12, 'bold'))
 button_clear = tk.Button(frame3, text="Clear", padx=20, pady=6, bg='#ffd700', fg='red', command=button_clean)
