@@ -46,7 +46,17 @@ def remove_from_bill():
 
 # =========================================================BILL GENERATING==============================================
 def bill_generate():
-    pass
+    billing_window.config(state=NORMAL)
+    mycursor.execute(f"SELECT * FROM customer WHERE name='{c_name_e1.get()}'  AND phone_no={c_phone_e2.get()}")
+
+    billing_result = f"\n================================================================================================" \
+                     f"\n\t\t\t\t\t\t\t\t\t\t Total_amount={mycursor.fetchall()[0][6]}\n" \
+                     f"++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n\t\t\t\t\t" \
+                     f"Thank you for Shopping in Kanha Complex. Have a nice day!\nPlease Visit again!"
+
+    billing_window.insert(tk.END, billing_result)
+
+    billing_window.config(state=DISABLED)
 
 
 
@@ -62,9 +72,29 @@ def next_entry():
     mycursor.execute("SELECT p_id FROM stock")
     for i in mycursor.fetchall():
         l.append(int(i[0]))
+
     if int(p_code_e1.get()) in l:
         pro_price1 = database_call()
         pro_amount = int(pro_price1[3]) * int(p_quantity_e3.get())
+
+        mycursor.execute(f"SELECT * FROM customer WHERE name='{c_name_e1.get()}'  AND phone_no={c_phone_e2.get()}")
+
+        for i in mycursor.fetchall():
+            id = i[0]
+
+            t = (int(i[4]) + 1)
+
+            s = eval(i[5])
+
+            s[int(p_code_e1.get())] = int(p_quantity_e3.get())
+
+            total_amount = int(i[6]) + pro_amount
+
+            mycursor.execute(
+                f"UPDATE customer SET item_count={t}, pcode_pquantity='{s}', amount={total_amount} WHERE Id={id}")
+
+            mydb.commit()
+
         if int(pro_price1[2]) >= int(p_quantity_e3.get()):
             result_row = f"\n{pro_price1[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price1[3]}\t\t\t    {pro_amount}"
 
@@ -79,7 +109,8 @@ def next_entry():
     p_quantity_e3.delete(0, tk.END)
     p_name_e2.delete(0, tk.END)
     p_code_e1.delete(0, tk.END)
-    
+
+
 
 
 
@@ -105,7 +136,7 @@ def add_product():
                 pc_pq = {p1: p3}
 
                 item = 1
-                mycursor.execute(f"INSERT INTO customer(date_time, name, phone_no, item_count, pcode_pquantity, amount) VALUES(NOW(), '{c_name_e1.get()}', {int(c_phone_e2.get())}, {item}, '{pc_pq}', {int(pro_amount)})")
+                mycursor.execute(f"INSERT INTO customer(date_time, name, phone_no, item_count, pcode_pquantity, amount) VALUES(NOW(), '{c_name_e1.get()}', {c_phone_e2.get()}, {item}, '{pc_pq}', {pro_amount})")
 
                 mydb.commit()
 
