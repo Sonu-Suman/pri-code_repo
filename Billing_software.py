@@ -88,9 +88,8 @@ def add_product():
     billing_window.config(state=NORMAL)
 
     billing_window.delete("1.0", "end")
-    if (c_name_e1.get() != '') and (c_phone_e2.get() != ''):
-        mycursor.execute(f"INSERT INTO customer(date_time, name, phone_no) VALUES(NOW(), '{c_name_e1.get()}', {c_phone_e2.get()})")
-        mydb.commit()
+    if (c_name_e1.get() != '') or (c_phone_e2.get() != ''):
+
         l = []
         mycursor.execute("SELECT p_id FROM stock")
         for i in mycursor.fetchall():
@@ -99,6 +98,16 @@ def add_product():
             try:
                 pro_price2 = database_call()
                 pro_amount = int(pro_price2[3]) * int(p_quantity_e3.get())
+
+                p1 = int(p_code_e1.get())
+                p3 = int(p_quantity_e3.get())
+
+                pc_pq = {p1: p3}
+
+                item = 1
+                mycursor.execute(f"INSERT INTO customer(date_time, name, phone_no, item_count, pcode_pquantity, amount) VALUES(NOW(), '{c_name_e1.get()}', {int(c_phone_e2.get())}, {item}, '{pc_pq}', {int(pro_amount)})")
+
+                mydb.commit()
 
                 if int(pro_price2[2]) >= int(p_quantity_e3.get()):
                     result_bill = (f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {dt}\t\t\t\t\t\t\t\t\t\t   Time : {odate}\nBill Number : {bill_no}" \
@@ -109,17 +118,13 @@ def add_product():
                                    f"\n{pro_price2[1]}\t\t\t\t    {p_quantity_e3.get()}\t\t\t\t{pro_price2[3]}\t\t\t    {pro_amount}")
 
                     billing_window.insert(tk.END, result_bill)
-
                 else:
                     messagebox.showinfo('QUANTITY EXCESS', 'Your product quantity is high from our store!')
-
             except:
                 messagebox.showerror("ERROR",
                              "Please You first type in product details section then you press ADD PRODUCT button!")
-
         else:
             messagebox.showerror("PRODUCT CODE ERROR", "Please select right product code!")
-
     else:
         messagebox.showerror("IDENTIFICATION ERROR", 'Please You first enter your personal credential!')
 
