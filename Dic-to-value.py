@@ -39,3 +39,19 @@ mycursor.execute(f"INSERT INTO customer(date_time, name, phone_no, item_count, p
 
 db.commit()
 db.close()
+
+#
+# How do you get specific values from dictionary who is enter in mysql database
+
+db = mysql.connector.connect(host='localhost', user='root', passwd='1234', database='customers')
+mycursor = db.cursor()
+
+mycursor.execute(f"SELECT * FROM customer WHERE name='Suman Kumar'  AND phone_no=6204284349")
+
+
+for key, values in eval(mycursor.fetchall()[0][5]).items():
+    if key == 555:
+        print(values)
+
+db.commit()
+db.close()
