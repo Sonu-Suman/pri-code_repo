@@ -116,7 +116,7 @@ def bill_generate():
                 """
     for i in st:
         billing_result = f"\n================================================================================================" \
-                     f"\n\t\t\t\t\t\t\t\t\t BILLING AMOUNT = {i[6]}\n" \
+                     f"\n\t\t\t\t\t\t\t\t\tBILLING AMOUNT = {i[6]} ₹\n" \
                      f"++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n\t\t\t" \
                      f"Thank you for Shopping in Kanha Complex. Have a nice day!\n\t\t\t\tPlease Visit again!"
 
