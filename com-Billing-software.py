@@ -1,13 +1,15 @@
+import random
 import tkinter as tk
 from tkinter import *
 from tkinter import ttk
 from tkinter import messagebox
 import datetime
 import mysql.connector
-import string as s
+import string
 from random import *
 from tkinter import scrolledtext
 import sys
+import random
 
 
 
@@ -19,7 +21,7 @@ odate = now.strftime("%H:%M:%S")
 dt = datetime.date.today()
 
 # ================================FOR BILL NUMBER=====================================================================
-ch = s.ascii_letters + s.digits
+ch = string.ascii_letters + string.digits
 
 bill_no = "".join(choice(ch) for x in range(randint(24, 25)))
 
@@ -59,13 +61,19 @@ def remove_from_bill():
     if int(p_code_e1.get()) in li:
         mycursor.execute(f"SELECT * FROM customer WHERE name='{c_name_e1.get()}'  AND phone_no={c_phone_e2.get()}")
         sd1 = mycursor.fetchall()
-        sp1 = eval(sd[0][5])
+        sp1 = eval(sd1[0][5])
         for key1, values1 in sp1.items():
             if key1 == int(p_code_e1.get()):
                 value = values1 - int(p_quantity_e3.get())
                 sp1[int(p_code_e1.get())] = value
 
-                mycursor.execute(f"UPDATE customer SET pcode_pquantity='{sp1}' WHERE Id={sd1[0][0]}")
+                mycursor.execute(f'SELECT * FROM stock WHERE p_id={key1}')
+
+                am = mycursor.fetchall()
+
+                total_amount = int(sd1[0][6]) - (int(am[0][3]) * int(p_quantity_e3.get()))
+
+                mycursor.execute(f"UPDATE customer SET pcode_pquantity='{sp1}', amount={total_amount}  WHERE Id={sd1[0][0]}")
 
                 mydb.commit()
     else:
@@ -108,7 +116,7 @@ def bill_generate():
                 """
     for i in st:
         billing_result = f"\n================================================================================================" \
-                     f"\n\t\t\t\t\t\t\t\t\tBILLING AMOUNT = {i[6]} ₹\n" \
+                     f"\n\t\t\t\t\t\t\t\t\t BILLING AMOUNT = {i[6]}\n" \
                      f"++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n\t\t\t" \
                      f"Thank you for Shopping in Kanha Complex. Have a nice day!\n\t\t\t\tPlease Visit again!"
 
@@ -119,8 +127,6 @@ def bill_generate():
         # fl.close()
 
     billing_window.config(state=DISABLED)
-
-
 
 
 # ==================================================NEXT ENTRY FOR PRODUCT==============================================
@@ -170,8 +176,6 @@ def next_entry():
     p_quantity_e3.delete(0, tk.END)
     p_name_e2.delete(0, tk.END)
     p_code_e1.delete(0, tk.END)
-
-
 
 
 
@@ -241,7 +245,6 @@ def add_product():
     p_quantity_e3.delete(0, tk.END)
     p_name_e2.delete(0, tk.END)
     p_code_e1.delete(0, tk.END)
-
 
 
 
@@ -463,39 +466,6 @@ def update_price():
 
 # ---------------------------------------------------------------------------------------------------------------------
 
-# ==================IF YOU DON'T KNOW PRODUCT CODE THEN YOU SEARCH HERE================================================
-def search_item():
-
-    f9 = Toplevel(root, bg='cadet blue')
-    f9.title('Search product from product list')
-    f9.geometry('500x340')
-
-    def search():
-        mycursor.execute(f"SELECT * FROM stock WHERE p_name='{search_box.get()}'")
-        for i in mycursor.fetchall():
-            command_label.config(text='Product Code: ')
-            result_label.config(text=f"{i[0]}")
-
-    f9_label = LabelFrame(f9, text="ENTER YOUR ITEM NAME HERE-", font=('TIMES NEW ROMAN', 20, 'bold'), fg='gold', bg='cadet blue')
-    f9_label.place(x=0, y=10, relwidth=1, height=340)
-
-    search_box = Entry(f9_label, font=('arial', 20, 'bold'), bd=2, fg='black', bg='cadet blue', width=24)
-    search_box.grid(row=0, column=0, padx=15, pady=20)
-
-    search_bttn = Button(f9_label, text='SEARCH', font=('arial', 12, 'bold'), fg='blue', bg='cadet blue', command=search)
-    search_bttn.grid(row=1, column=1, padx=5, pady=10)
-
-    exit_bttn = Button(f9_label, text='EXIT', font=('arial', 12, 'bold'), fg='red', bg='cadet blue', command=f9.destroy)
-    exit_bttn.grid(row=1, column=0, sticky=W)
-
-    command_label = Label(f9_label, text='', font=('arial', 20, 'bold'), fg='white', bg='cadet blue')
-    command_label.grid(row=2, column=0, sticky=W)
-
-    result_label = Label(f9_label, text='', font=('arial', 20, 'bold'), fg='gold', bg='cadet blue')
-    result_label.grid(row=2, column=1)
-    
-# ----------------------------------------------------------------------------------------------------------------------
-
 
 # ===============================================UPDATING STOCK QUANTITY================================================
 def update_stock():
@@ -560,36 +530,76 @@ def update_stock():
     frame3_Btn_Exit1.grid(row=3, column=3, sticky=N + E + W + S, padx=27, pady=10)
 
 
-# --------------------------------------------------------------------------------------------------------------------
+# ---------------------------------------------------------------------------------------------------------------------
+
+# ==================IF YOU DON'T KNOW PRODUCT CODE THEN YOU SEARCH HERE================================================
+def search_item():
+
+    f9 = Toplevel(root, bg='cadet blue')
+    f9.title('Search product from product list')
+    f9.geometry('500x340')
+
+    def search():
+        mycursor.execute(f"SELECT * FROM stock WHERE p_name='{search_box.get()}'")
+        for i in mycursor.fetchall():
+            command_label.config(text='Product Code: ')
+            result_label.config(text=f"{i[0]}")
+
+    f9_label = LabelFrame(f9, text="ENTER YOUR ITEM NAME HERE-", font=('TIMES NEW ROMAN', 20, 'bold'), fg='gold', bg='cadet blue')
+    f9_label.place(x=0, y=10, relwidth=1, height=340)
+
+    search_box = Entry(f9_label, font=('arial', 20, 'bold'), bd=2, fg='black', bg='cadet blue', width=24)
+    search_box.grid(row=0, column=0, padx=15, pady=20)
+
+    search_bttn = Button(f9_label, text='SEARCH', font=('arial', 12, 'bold'), fg='blue', bg='cadet blue', command=search)
+    search_bttn.grid(row=1, column=1, padx=5, pady=10)
+
+    exit_bttn = Button(f9_label, text='EXIT', font=('arial', 12, 'bold'), fg='red', bg='cadet blue', command=f9.destroy)
+    exit_bttn.grid(row=1, column=0, sticky=W)
+
+    command_label = Label(f9_label, text='', font=('arial', 20, 'bold'), fg='white', bg='cadet blue')
+    command_label.grid(row=2, column=0, sticky=W)
+
+    result_label = Label(f9_label, text='', font=('arial', 20, 'bold'), fg='gold', bg='cadet blue')
+    result_label.grid(row=2, column=1)
+
+# ----------------------------------------------------------------------------------------------------------------------
 
 
 # ============================================For new product data enter================================================
-def new_entry():
+def new_product_entry():
     fr2 = Frame(root, bg='cadet blue')
     fr2.pack()
 
     disable_button()
 
     def entry1():
+        # pro_id = ''.join(list(random.choice(string.ascii_letters) for i in range(2))) + str(random.randint(1000, 9999))
+        pro_id = random.randint(10000, 99999)
 
         def next2():
+
             try:
                 mycursor.execute(
-                    f"INSERT INTO stock(p_id, p_name, p_quantity, p_price) VALUES({p_code2_e1.get()}, '{p_name2_e2.get()}', {p_quantity2_e3.get()}, {p_price2_e4.get()})")
-                co = messagebox.askyesno('UPDATE PRICE',
-                                         f'You price of product_id={p_code2_e1.get()} wan to be update.')
+                    f"INSERT INTO stock(p_id, p_name, p_quantity, p_price) VALUES({pro_id}, '{(p_name2_e2.get()).upper()}', {p_quantity2_e3.get()}, {p_price2_e4.get()})")
+                co = messagebox.askyesno('UPDATE PRODUCT LIST',
+                                         f'You want to be this product add in product list with product_id={pro_id}.')
                 if co > 0:
                     mydb.commit()
+                    selection = tk.Label(text=("Your product id " + str(pro_id)), bg='black', fg='red')
+                    selection.config(font=('cursive', 16, 'bold'))
+                    selection.pack()
+                    selection.after(4000, selection.destroy)
                 else:
                     mydb.rollback()
             except:
-                messagebox.showerror('PRODUCT CODE REGISTERED', f'Product_id={p_code2_e1.get()} already registered!')
-                new_entry()
+                messagebox.showerror('PRODUCT CODE REGISTERED', f'This product={(p_name2_e2.get()).upper()} is already registered!')
+                new_product_entry()
 
         next2()
 
         fr2.pack_forget()
-        p_code2_e1.delete(0, tk.END)
+        # p_code2_e1.delete(0, tk.END)
         p_name2_e2.delete(0, tk.END)
         p_quantity2_e3.delete(0, tk.END)
         p_price2_e4.delete(0, tk.END)
@@ -606,7 +616,7 @@ def new_entry():
     p_code2_label = Label(fr2, text="Product Code:", font=('arial', 18, 'bold'), fg='white', bg='cadet blue')
     p_code2_label.grid(row=1, column=0, padx=20, pady=5)
 
-    p_code2_e1 = Entry(fr2, font=('arial', 14, 'bold'), bd=2, fg='black', bg='cadet blue')
+    p_code2_e1 = Label(fr2, text='Your product id generated after your submitting \nproduct details, Thank you!', font=('arial', 14, 'bold'), bd=2, fg='gold', bg='cadet blue')
     p_code2_e1.grid(row=1, column=1, padx=20, pady=5)
 
     p_name2_label = Label(fr2, text="Product Name:", font=('arial', 18, 'bold'), fg='white', bg='cadet blue')
@@ -630,8 +640,7 @@ def new_entry():
     # =================BUTTON FOR CREATING NEW DATA============================================================
 
     frame2_Btn_Entry1 = tk.Button(fr2, text='REGiSTER', bg='cadet blue', fg='white', font=('arial', 14, 'bold'),
-                                  padx=15,
-                                  command=entry1)
+                                  padx=15, command=entry1)
 
     frame2_Btn_Entry1.grid(row=4, column=3, sticky=N + E + W + S, padx=27, pady=10)
 
@@ -688,6 +697,9 @@ p_exit1 = Button(f2, text='EXIT', bg='cadet blue', fg='red', font=('arial', 14, 
                  command=root.quit)
 p_exit1.grid(row=7, column=1, sticky=E + S)
 
+p_code_list = Button(f2, text="Product Code List", font=('arial', 14, 'bold'), fg='black', bg='cadet blue', command=search_item)
+p_code_list.grid(row=7, column=0, sticky=S+W)
+
 # ----------------------------------------GENERATING BILL WINDOW-----------------------------------------------------
 billing_window = scrolledtext.ScrolledText(f2, font=('arial', 12, 'bold'), wrap=tk.WORD, bd=2, fg='black', bg='white',
                                            height=23, width=96, state=DISABLED)
@@ -710,7 +722,7 @@ f5.place(x=2, y=700, relwidth=1)
 # =====================================BUTTONS==========================================================================
 
 new_entry1 = Button(f5, text='New Stock Entry', bg='cadet blue', fg='white', font=('arial', 10, 'bold'), padx=10,
-                    pady=10, command=new_entry)
+                    pady=10, command=new_product_entry)
 new_entry1.grid(row=0, column=0, padx=10)
 
 update_stock1 = Button(f5, text='Update Stock', bg='cadet blue', fg='white', font=('arial', 10, 'bold'), padx=10,
