@@ -283,6 +283,18 @@ def disable_button():
 
     clear1.configure(state=DISABLED)
 
+    c_phone_e2.config(state=DISABLED)
+
+    c_name_e1.config(state=DISABLED)
+
+    p_code_e1.config(state=DISABLED)
+
+    p_name_e2.config(state=DISABLED)
+
+    p_quantity_e3.config(state=DISABLED)
+
+    p_exit1.config(state=DISABLED)
+
 
 def able_button():
     new_entry1.configure(state=NORMAL)
@@ -302,6 +314,18 @@ def able_button():
     generate_bill1.configure(state=NORMAL)
 
     clear1.configure(state=NORMAL)
+
+    c_phone_e2.config(state=NORMAL)
+
+    c_name_e1.config(state=NORMAL)
+
+    p_code_e1.config(state=NORMAL)
+
+    p_name_e2.config(state=NORMAL)
+
+    p_quantity_e3.config(state=NORMAL)
+
+    p_exit1.config(state=NORMAL)
 
 
 # ++++++++++++++++++++++++++++++++++++++FOR CLEAR+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -438,6 +462,39 @@ def update_price():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+
+# ==================IF YOU DON'T KNOW PRODUCT CODE THEN YOU SEARCH HERE================================================
+def search_item():
+
+    f9 = Toplevel(root, bg='cadet blue')
+    f9.title('Search product from product list')
+    f9.geometry('500x340')
+
+    def search():
+        mycursor.execute(f"SELECT * FROM stock WHERE p_name='{search_box.get()}'")
+        for i in mycursor.fetchall():
+            command_label.config(text='Product Code: ')
+            result_label.config(text=f"{i[0]}")
+
+    f9_label = LabelFrame(f9, text="ENTER YOUR ITEM NAME HERE-", font=('TIMES NEW ROMAN', 20, 'bold'), fg='gold', bg='cadet blue')
+    f9_label.place(x=0, y=10, relwidth=1, height=340)
+
+    search_box = Entry(f9_label, font=('arial', 20, 'bold'), bd=2, fg='black', bg='cadet blue', width=24)
+    search_box.grid(row=0, column=0, padx=15, pady=20)
+
+    search_bttn = Button(f9_label, text='SEARCH', font=('arial', 12, 'bold'), fg='blue', bg='cadet blue', command=search)
+    search_bttn.grid(row=1, column=1, padx=5, pady=10)
+
+    exit_bttn = Button(f9_label, text='EXIT', font=('arial', 12, 'bold'), fg='red', bg='cadet blue', command=f9.destroy)
+    exit_bttn.grid(row=1, column=0, sticky=W)
+
+    command_label = Label(f9_label, text='', font=('arial', 20, 'bold'), fg='white', bg='cadet blue')
+    command_label.grid(row=2, column=0, sticky=W)
+
+    result_label = Label(f9_label, text='', font=('arial', 20, 'bold'), fg='gold', bg='cadet blue')
+    result_label.grid(row=2, column=1)
+    
+# ----------------------------------------------------------------------------------------------------------------------
 
 
 # ===============================================UPDATING STOCK QUANTITY================================================
