@@ -46,7 +46,6 @@ def for_result_database_call(id):
         return i
 
 
-
 # ==============================================================REMOVE FROM BILL========================================
 def remove_from_bill():
     mycursor.execute(f"SELECT * FROM customer WHERE name='{c_name_e1.get()}'  AND phone_no={c_phone_e2.get()}")
@@ -60,8 +59,9 @@ def remove_from_bill():
 
     if int(p_code_e1.get()) in li:
         mycursor.execute(f"SELECT * FROM customer WHERE name='{c_name_e1.get()}'  AND phone_no={c_phone_e2.get()}")
-        sd1 = mycursor.fetchall()
-        sp1 = eval(sd1[0][5])
+        sd1 = mycursor.fetchall()[-1]
+        # sp1 = eval(sd1[0][5])
+        sp1 = eval(sd1[5])
         for key1, values1 in sp1.items():
             if key1 == int(p_code_e1.get()):
                 value = values1 - int(p_quantity_e3.get())
@@ -71,13 +71,18 @@ def remove_from_bill():
 
                 am = mycursor.fetchall()
 
-                total_amount = int(sd1[0][6]) - (int(am[0][3]) * int(p_quantity_e3.get()))
+                # total_amount = int(sd1[0][6]) - (int(am[0][3]) * int(p_quantity_e3.get()))
+                total_amount = int(sd1[6]) - (int(am[0][3]) * int(p_quantity_e3.get()))
 
-                mycursor.execute(f"UPDATE customer SET pcode_pquantity='{sp1}', amount={total_amount}  WHERE Id={sd1[0][0]}")
+                mycursor.execute(f"UPDATE customer SET pcode_pquantity='{sp1}', amount={total_amount}  WHERE Id={sd1[0]}")
 
                 mydb.commit()
     else:
         messagebox.showerror("NOT IN SHOPPING LIST", 'YOU HAD NOT PURCHASED THIS ITEM!')
+
+    p_quantity_e3.delete(0, tk.END)
+    p_name_e2.delete(0, tk.END)
+    p_code_e1.delete(0, tk.END)
 
 
 # =========================================================BILL GENERATING==============================================
@@ -89,7 +94,7 @@ def bill_generate():
 
     billing_window.delete('10.0', tk.END)
 
-    for key, values in eval(st[0][5]).items():
+    for key, values in eval(st[-1][5]).items():
         pro_price0 = for_result_database_call(key)
         pro_amount0 = int(pro_price0[3]) * int(values)
 
@@ -100,27 +105,13 @@ def bill_generate():
         billing_result0 = f"\n{pro_price0[1]}\t\t\t\t    {values}\t\t\t\t{pro_price0[3]}\t\t\t    {pro_amount0}"
 
         billing_window.insert(tk.END, billing_result0)
-        """
-        mycursor.execute(f"SELECT * FROM user WHERE id={key}")
-        
-        for i in mycursor.fetchall():
-            if i[2] > 0:
-                
-                billing_result0 = f"\n{pro_price0[1]}\t\t\t\t    {values}\t\t\t\t{pro_price0[3]}\t\t\t    {pro_amount0}"
-                # quantity_update = pro_price0[2] - values
-                
-                billing_window.insert(tk.END, billing_result0)
-            else:
-                messagebox.showerror("NOT IN STOCK", "Sorry for you convenience!")
-                
-                """
-    for i in st:
-        billing_result = f"\n================================================================================================" \
-                     f"\n\t\t\t\t\t\t\t\t\tBILLING AMOUNT = {i[6]} ₹\n" \
+
+
+    billing_result = f"\n================================================================================================" \
+                     f"\n\t\t\t\t\t\t\t\t\tBILLING AMOUNT = {st[-1][6]} ₹\n" \
                      f"++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n\t\t\t" \
                      f"Thank you for Shopping in Kanha Complex. Have a nice day!\n\t\t\t\tPlease Visit again!"
-
-        billing_window.insert(tk.END, billing_result)
+    billing_window.insert(tk.END, billing_result)
         # cur_inp = billing_window.get('1.0', 'end')
         # fl = open("bill.txt", "w+")
         # fl.write(cur_inp)
@@ -145,7 +136,7 @@ def next_entry():
 
         mycursor.execute(f"SELECT * FROM customer WHERE name='{c_name_e1.get()}'  AND phone_no={c_phone_e2.get()}")
 
-        for i in mycursor.fetchall():
+        for i in (mycursor.fetchall())[-1]:
             id = i[0]
 
             t = (int(i[4]) + 1)
