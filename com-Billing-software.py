@@ -472,8 +472,9 @@ def update_stock():
         def next3():
             for row in mycursor.fetchall():
                 if row[0] == p_code3_e1.get():
+                    add_in_stock = int(row[2]) + int(p_quantity3_e2.get())
                     mycursor.execute(
-                        f"UPDATE stock SET p_quantity='{p_quantity3_e2.get()}' WHERE p_id='{p_code3_e1.get()}'")
+                        f"UPDATE stock SET p_quantity={add_in_stock} WHERE p_id='{p_code3_e1.get()}'")
                     co = messagebox.askyesno('UPDATE PRICE',
                                              f'You quantity of product_id={p_code3_e1.get()} wan to be update.')
                     if co > 0:
