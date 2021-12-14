@@ -89,7 +89,7 @@ frame8 = tk.Frame(root, bg='cadet blue')
 # =====================================FIRST FRAME=====================================================================
 
 # Logo
-logo1 = Image.open('image/clock.png')
+logo1 = Image.open('C:/Users/HP/PycharmProjects/pythonProject/image/clock.png')
 logo1 = ImageTk.PhotoImage(logo1)
 logo_label1 = tk.Label(image=logo1)
 logo_label1.image = logo1
