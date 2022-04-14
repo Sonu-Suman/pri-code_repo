@@ -26,7 +26,7 @@ class Snake:
     def __init__(self, surface, length):
         self.length = length
         self.main_screen = surface
-        self.block = pygame.image.load("image/stop.png").convert()
+        self.block = pygame.image.load("C:/Users/HP/vscode/project/pri-code-repo/image/stop.png").convert()
         self.x, self.y = [size]*length, [size]*length
         self.direction = 'down'
 

@@ -1,0 +1,9 @@
+Hi I am suman kumar, I am testing now encryption algorithm.
+So let's se what happens.
+
+my total bill:
+Kur-kure: 10 * 5 = 50
+------------------------
+Total Rupees: 50 Rupees
+
+Thank you sir for shopping.
