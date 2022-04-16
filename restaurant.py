@@ -8,7 +8,6 @@ from tkinter import ttk
 class FoodRestaurant:
 
     def __init__(self):
-
         root.title("FOOD RESTAURANT")
         root.maxsize(1200, 600)
         root.minsize(1200, 600)
@@ -16,6 +15,7 @@ class FoodRestaurant:
         # lucid = tkFont.Font(family='Lucida Calligraphy font', size=20, weight='bold')
         self.var_combo_food_search = StringVar()
         self.var_combo_quantity_search = StringVar()
+        self.price_of_food_label = StringVar()
 
 
         banner_frame = LabelFrame(root, bg='#f6feff', relief=RIDGE)
@@ -48,21 +48,21 @@ class FoodRestaurant:
         price_of_food_label = Label(root, text="Price", font=('lucid', 12, 'bold'))
         price_of_food_label.place(x=400, y=225)
 
-        price_of_food_input = Entry(root, font=('arial', 12, 'bold'), width=23)
+        price_of_food_input = Entry(root, textvariable=self.price_of_food_label, font=('arial', 12, 'bold'), width=23)
         price_of_food_input.place(x=540, y=225)
 
 
-        def total_price():
-            tot_price = int(self.var_combo_quantity_search.get()) * int(price_of_food_input.get())
-            tot_price += math.ceil(((tot_price)*5)/100)
-
-            price_ouptut = Label(root, text=('Please Pay:  '+str(tot_price)+'$'), font=('arial', 14, 'bold'), bg='#f6feff', padx=50, pady=5)
-            price_ouptut.place(x=408, y=340)
-
-
         gst_price_calcultor = Button(root, text="Total with 5% G.S.T.", font=("italic", 12, 'bold'), fg='cadet blue',
-                                     command=total_price)
+                                     command=self.total_price)
         gst_price_calcultor.place(x=450, y=300)
+
+
+    def total_price(self):
+            total_price = int(self.var_combo_quantity_search.get()) * int(self.price_of_food_label.get())
+            total_price += math.ceil(((total_price)*5)/100)
+
+            price_ouptut = Label(root, text=('Please Pay:  '+str(total_price)+'$'), font=('arial', 14, 'bold'), bg='#f6feff', padx=50, pady=5)
+            price_ouptut.place(x=408, y=340)
 
 
 if __name__ == '__main__':
