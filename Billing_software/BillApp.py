@@ -9,38 +9,44 @@ from tkinter import scrolledtext
 import random
 
 
-
 class BillingWindow:
 
     def __init__(self):
 
+
+
         print("   _____________________  __           __   _               _                           _           __")
-        print(
-            "  //--------------------  ||           ||  | \\             / |           __            | \\          ||")
-        print(
-            " //                       ||           ||  ||\\\\           //||          //\\\\           ||\\\\         ||")
-        print(
-            "//                        ||           ||  || \\\\         // ||         //  \\\\          || \\\\        ||")
-        print(
-            "\\\\                        ||           ||  ||  \\\\       //  ||        //    \\\\         ||  \\\\       ||")
-        print(
-            " \\\\                       ||           ||  ||   \\\\     //   ||       //      \\\\        ||   \\\\      ||")
-        print(
-            "  \\\\__________________    ||           ||  ||    \\\\   //    ||      //        \\\\       ||    \\\\     ||")
-        print(
-            "   \\\\----------------\\\\   ||           ||  ||     \\\\_//     ||     //__________\\\\      ||     \\\\    ||")
-        print(
-            "                      \\\\  ||           ||  ||               ||    //------------\\\\     ||      \\\\   ||")
-        print(
-            "                       \\\\ ||           ||  ||               ||   //              \\\\    ||       \\\\  ||")
-        print(
-            "                       // \\\\           //  ||               ||  //                \\\\   ||        \\\\ ||")
-        print(
-            "                      //   \\\\         //   ||               || //                  \\\\  ||         \\\\||")
-        print(
-            " ____________________//     \\\\_______//    ||               ||//                    \\\\ ||          \\_|")
-        print(
-            " --------------------/       \\-------/                                                                    ")
+        print("  //--------------------  ||           ||  | \\             / |           __            | \\          ||")
+        print(" //                       ||           ||  ||\\\\           //||          //\\\\           ||\\\\         ||")
+        print("//                        ||           ||  || \\\\         // ||         //  \\\\          || \\\\        ||")
+        print("\\\\                        ||           ||  ||  \\\\       //  ||        //    \\\\         ||  \\\\       ||")
+        print(" \\\\                       ||           ||  ||   \\\\     //   ||       //      \\\\        ||   \\\\      ||")
+        print("  \\\\__________________    ||           ||  ||    \\\\   //    ||      //        \\\\       ||    \\\\     ||")
+        print("   \\\\----------------\\\\   ||           ||  ||     \\\\_//     ||     //__________\\\\      ||     \\\\    ||")
+        print("                      \\\\  ||           ||  ||               ||    //------------\\\\     ||      \\\\   ||")
+        print("                       \\\\ ||           ||  ||               ||   //              \\\\    ||       \\\\  ||")
+        print("                       // \\\\           //  ||               ||  //                \\\\   ||        \\\\ ||")
+        print("                      //   \\\\         //   ||               || //                  \\\\  ||         \\\\||")
+        print(" ____________________//     \\\\_______//    ||               ||//                    \\\\ ||          \\_|")
+        print(" --------------------/       \\-------/                                                                    ")
+
+
+
+        
+
+        # Some useful attribute
+        # =========================DATE AND TIME===============================================================================
+        now = datetime.datetime.now()
+        self.current_time = now.strftime("%H:%M:%S")
+
+        self.dt = datetime.date.today()
+
+        # ================================FOR BILL NUMBER=====================================================================
+        ascii_char_and_digits = string.ascii_letters + string.digits
+        self.bill_no = "".join(choice(ascii_char_and_digits) for x in range(randint(24, 25)))
+
+
+
 
         self.DB = Database()
         self.root = Tk()
@@ -193,7 +199,6 @@ class BillingWindow:
         # ------------------------mainloop------------------------
         self.root.mainloop()
 
-    
     # ==================================DISABLE BUTTON UPON REQUIREMENT+++++================================================
 
     def disable_button(self):
@@ -213,7 +218,6 @@ class BillingWindow:
         self.Product_quantity_entry3.config(state=DISABLED)
         self.Product_exit1.config(state=DISABLED)
 
-
     # ==================================ABLE BUTTON UPON REQUIREMENT+++++================================================
 
     def able_button(self):
@@ -232,7 +236,6 @@ class BillingWindow:
         self.Product_name_entry2.config(state=NORMAL)
         self.Product_quantity_entry3.config(state=NORMAL)
         self.Product_exit1.config(state=NORMAL)
-
 
     # ============================================For New Product Adding================================================
     def new_product_adding(self):
@@ -292,11 +295,9 @@ class BillingWindow:
 
     # ---------------------------------------------------------------------------------------------------------------------
 
-
     def new_product_adding_frame_exit(self):
         self.new_product_adding_frame.destroy()
         self.able_button()
-
 
     def adding_new_product_into_database(self):
         # product_id = ''.join(list(random.choice(string.ascii_letters) for i in range(2))) + str(random.randint(1000, 9999))
@@ -319,7 +320,6 @@ class BillingWindow:
 
     # ==============================Now totally completed function for adding new product===========================================================
 
-
     # ==================================================For Clear Bill Window------======================================================================
     def clear(self):
         self.billing_window.delete("1.0", "end")
@@ -333,7 +333,6 @@ class BillingWindow:
         self.billing_window.config(state=DISABLED)
 
     # -------------------------------------------------------------------------------------------------------------------------------------------------------
-
 
     # ==================IF YOU DON'T KNOW PRODUCT CODE THEN YOU SEARCH HERE================================================
     def search_item(self):
@@ -365,14 +364,12 @@ class BillingWindow:
                                   bg='cadet blue')
         self.result_label.grid(row=2, column=1)
 
-
     def show_product_code(self):
         for i in self.DB.search_product_code(self.search_box.get()):
             self.command_label.config(text='Product Code: ')
             self.result_label.config(text=f"{i[0]}")
 
     # ------------------------------------------------------------End this searching----------------------------------------------------------------
-
 
     # ===============================================UPDATING PRODUCT QUANTITY==========================================================================
     def update_product_quantity_labelframe(self):
@@ -413,7 +410,6 @@ class BillingWindow:
                                                              padx=15, command=self.update_product_quantity_frame_exit)
         self.update_product_quantity_exit_button.grid(row=3, column=3, sticky=N + E + W + S, padx=27, pady=10)
 
-
     def update_product_quantity(self):
         try:
             self.DB.check_product(self.product_code3_entry1.get(), self.product_quantity3_entry2.get())
@@ -427,13 +423,11 @@ class BillingWindow:
 
         self.able_button()
 
-
     def update_product_quantity_frame_exit(self):
         self.update_product_quantity_frame.destroy()
         self.able_button()
 
     # -------------------------------------------ending updating quantity of product--------------------------------------------------------------------------
-
 
     # ======================================Updating product price=============================================================================================
     def update_price_for_existing_product(self):
@@ -472,7 +466,6 @@ class BillingWindow:
                                                   command=self.update_price_frame_exit)
         self.update_price_exit_button.grid(row=3, column=3, sticky=N + E + W + S, padx=27, pady=10)
 
-
     def update_price(self):
         try:
             self.DB.updating_price_in_database(self.product_code4_entry1.get(), self.product_price4_entry2.get())
@@ -485,13 +478,11 @@ class BillingWindow:
 
         self.able_button()
 
-
     def update_price_frame_exit(self):
         self.update_price_labelframe.destroy()
         self.able_button()
 
     # -------------------------------------Ending updating product price--------------------------------------------------------------------------------
-
 
     # ===========================================DELETE PRODUCT FROM DATABASE==============================================================
 
@@ -525,11 +516,9 @@ class BillingWindow:
                                                                padx=15, command=self.remove_product_frame_exit)
         self.delete_product_labelframe_exit_button.grid(row=2, column=2, sticky=N + E + W + S, padx=7, pady=10)
 
-
     def remove_product_frame_exit(self):
         self.remove_product_labelframe.destroy()
         self.able_button()
-
 
     def delete_product(self):
         try:
@@ -544,7 +533,6 @@ class BillingWindow:
         self.able_button()
 
     # -----------------------------------------Ending removing product------------------------------------------------------------------
-
 
     # ==========================================NEXT PRODUCT ADDING IN BILLING LIST=======================================================
     def next_product_entry_in_bill(self):
@@ -592,7 +580,6 @@ class BillingWindow:
         self.Product_name_entry2.delete(0, tk.END)
         self.Product_code_entry1.delete(0, tk.END)
 
-
     # ================================Remove product from bill=========================================================================
     def remove_product_from_bill(self):
         specific_customer_data = self.DB.last_current_customer(self.customer_name_entry1.get(),
@@ -629,38 +616,8 @@ class BillingWindow:
         self.Product_code_entry1.delete(0, tk.END)
 
 
-    # =============================================some useful small attribute=============================================
-    def some_useful_attribute(self):
-        # =========================DATE AND TIME===============================================================================
-
-        useful_attribute_list = []
-        useful_attribute_list.clear()
-
-        now = datetime.datetime.now()
-        f_date = now.strftime("%H:%M:%S")
-
-        useful_attribute_list.append(f_date)
-
-        dt = datetime.date.today()
-        useful_attribute_list.append(dt)
-
-        # ================================FOR BILL NUMBER=====================================================================
-        ascii_char_and_digits = string.ascii_letters + string.digits
-
-        bill_no = "".join(choice(ascii_char_and_digits) for x in range(randint(24, 25)))
-        useful_attribute_list.append(bill_no)
-
-        return useful_attribute_list
-
-
     # ================================================ADDING PRODUCT IN BILL==================================================================================
     def add_product(self):
-        useful = self.some_useful_attribute()
-        bill_no = useful[-1]
-        date = useful[-2]
-        time = useful[0]
-
-        self.some_useful_attribute()
         self.billing_window.config(state=NORMAL)
 
         self.billing_window.delete("1.0", "end")
@@ -693,7 +650,7 @@ class BillingWindow:
                             for_calling_customer_database(s2)"""
                             if int(product_price2[0][2]) >= int(self.Product_quantity_entry3.get()):
                                 result_bill = (
-                                    f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {date}\t\t\t\t\t\t\t\t\t\t   Time : {time}\nBill Number : {bill_no}" \
+                                    f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {self.dt}\t\t\t\t\t\t\t\t\t\t   Time : {self.current_time}\nBill Number : {self.bill_no}" \
                                     f"\nCustomer name :  {self.customer_name_entry1.get()}\nCustomer Phone Number :  {self.customer_phone_entry2.get()}" \
                                     f"\n================================================================================================" \
                                     f"\nPRODUCT\t\t\t\tQUANTITY\t\t\t\tPRODUCT\t\t\tAMOUNT" \
@@ -711,7 +668,7 @@ class BillingWindow:
                                 messagebox.showinfo('QUANTITY EXCESS', 'Your product quantity is high from our store!')
                         except EXCEPTION as e:
                             print(e)
-                            # messagebox.showerror("ERROR", "Please You first type in product details section then you press ADD PRODUCT button!")
+                            messagebox.showerror("ERROR", "Please You first type in product details section then you press ADD PRODUCT button!")
                     else:
                         messagebox.showerror("PRODUCT CODE ERROR", "Please select right product code!")
                 else:
@@ -760,7 +717,7 @@ class BillingWindow:
             f1 = open("bills/" + str('ab') + ".txt", "w", encoding="utf-8")
             f1.write(self.bill_data)
             f1.close()
-            messagebox.showinfo("Saved", f"Bill no:{'ab'} Saved Successfully")
+            messagebox.showinfo("Saved", f"Bill no:{self.bill_no} Saved Successfully")
         else:
             return
 
