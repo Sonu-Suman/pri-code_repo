@@ -30,22 +30,7 @@ class BillingWindow:
         print(" ____________________//     \\\\_______//    ||               ||//                    \\\\ ||          \\_|")
         print(" --------------------/       \\-------/                                                                    ")
 
-
-
         
-
-        # Some useful attribute
-        # =========================DATE AND TIME===============================================================================
-        now = datetime.datetime.now()
-        self.current_time = now.strftime("%H:%M:%S")
-
-        self.dt = datetime.date.today()
-
-        # ================================FOR BILL NUMBER=====================================================================
-        ascii_char_and_digits = string.ascii_letters + string.digits
-        self.bill_no = "".join(choice(ascii_char_and_digits) for x in range(randint(24, 25)))
-
-
 
 
         self.DB = Database()
@@ -618,6 +603,18 @@ class BillingWindow:
 
     # ================================================ADDING PRODUCT IN BILL==================================================================================
     def add_product(self):
+        # Some useful attribute
+        # =========================DATE AND TIME===============================================================================
+        now = datetime.datetime.now()
+        current_time = now.strftime("%H:%M:%S")
+
+        dt = datetime.date.today()
+
+        # ================================FOR BILL NUMBER=====================================================================
+        ascii_char_and_digits = string.ascii_letters + string.digits
+        self.bill_no = "".join(choice(ascii_char_and_digits) for x in range(randint(24, 25)))
+
+
         self.billing_window.config(state=NORMAL)
 
         self.billing_window.delete("1.0", "end")
@@ -650,7 +647,7 @@ class BillingWindow:
                             for_calling_customer_database(s2)"""
                             if int(product_price2[0][2]) >= int(self.Product_quantity_entry3.get()):
                                 result_bill = (
-                                    f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {self.dt}\t\t\t\t\t\t\t\t\t\t   Time : {self.current_time}\nBill Number : {self.bill_no}" \
+                                    f"\t\t\t\tWELCOME IN KANHA COMPLEX\nDate :  {dt}\t\t\t\t\t\t\t\t\t\t   Time : {current_time}\nBill Number : {self.bill_no}" \
                                     f"\nCustomer name :  {self.customer_name_entry1.get()}\nCustomer Phone Number :  {self.customer_phone_entry2.get()}" \
                                     f"\n================================================================================================" \
                                     f"\nPRODUCT\t\t\t\tQUANTITY\t\t\t\tPRODUCT\t\t\tAMOUNT" \
@@ -714,7 +711,7 @@ class BillingWindow:
         confirmation_msg = messagebox.askyesno("Save Bill", "Do you want to save the bill?")
         if confirmation_msg > 0:
             self.bill_data = self.billing_window.get('1.0', END)
-            f1 = open("bills/" + str('ab') + ".txt", "w", encoding="utf-8")
+            f1 = open("bills/" + str(self.bill_no) + ".txt", "w", encoding="utf-8")
             f1.write(self.bill_data)
             f1.close()
             messagebox.showinfo("Saved", f"Bill no:{self.bill_no} Saved Successfully")
