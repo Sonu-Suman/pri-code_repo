@@ -567,21 +567,12 @@ class BillingWindow:
 
     # ================================Remove product from bill=========================================================================
     def remove_product_from_bill(self):
-        specific_customer_data = self.DB.last_current_customer(self.customer_name_entry1.get(),
-                                                               self.customer_phone_entry2.get())  # sd
-        recent_item_purchased_by_customer = eval(specific_customer_data[0][5])  # sp
-
-        li = []
-        for key, values in recent_item_purchased_by_customer.items():
-            li.append(key)
-
-        if int(self.Product_code_entry1.get()) in li:
-            more_specific_customer_data = \
-            self.DB.last_current_customer(self.customer_name_entry1.get(), self.customer_phone_entry2.get())[-1]
-            # sp1 = eval(sd1[0][5])
-            just_recent_item_purchased_by_customer = eval(more_specific_customer_data[5])
-            for key1, values1 in just_recent_item_purchased_by_customer.items():
-                if key1 == int(self.Product_code_entry1.get()):
+        more_specific_customer_data = self.DB.last_current_customer(self.customer_name_entry1.get(), self.customer_phone_entry2.get())[-1]
+        # sp1 = eval(sd1[0][5])
+        just_recent_item_purchased_by_customer = eval(more_specific_customer_data[5])
+        for key1, values1 in just_recent_item_purchased_by_customer.items():
+            if key1 == int(self.Product_code_entry1.get()):
+                if values1 >= int(self.Product_quantity_entry3.get()):
                     value = values1 - int(self.Product_quantity_entry3.get())
                     just_recent_item_purchased_by_customer[int(self.Product_code_entry1.get())] = value
 
@@ -593,8 +584,10 @@ class BillingWindow:
 
                     self.DB.totaly_update_customer_data(just_recent_item_purchased_by_customer, total_amount,
                                                         more_specific_customer_data)
-        else:
-            messagebox.showerror("NOT IN SHOPPING LIST", 'YOU HAD NOT PURCHASED THIS ITEM!')
+                else:
+                    messagebox.showwarning("Quantity Error", "Your total purchased quantity of this is product is less than your current quantity.")
+            else:
+                messagebox.showerror("NOT IN SHOPPING LIST", "You didn't purchase this item from here!")
 
         self.Product_quantity_entry3.delete(0, tk.END)
         self.Product_name_entry2.delete(0, tk.END)
@@ -701,13 +694,10 @@ class BillingWindow:
 
         self.billing_result = f"\n================================================================================================" \
                               f"\n\t\t\t\t\t\t\t\t\tBILLING AMOUNT = {customer_data[-1][6]} ₹\n" \
-                              f"++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n\t\t\t" \
+                              f"================================================================================================\n\t\t\t" \
                               f"Thank you for Shopping in Kanha Complex. Have a nice day!\n\t\t\t\tPlease Visit again!"
         self.billing_window.insert(tk.END, self.billing_result)
-        # cur_inp = billing_window.get('1.0', 'end')
-        # fl = open("bill.txt", "w+")
-        # fl.write(cur_inp)
-        # fl.close()
+        # ============================================For Printing Bill=====================================================
         confirmation_msg = messagebox.askyesno("Save Bill", "Do you want to save the bill?")
         if confirmation_msg > 0:
             self.bill_data = self.billing_window.get('1.0', END)
