@@ -8,10 +8,19 @@ from result import Search
 
 
 class Tree:
-    def __init__(self, root):
+    def __init__(self, root, true_false):
         self.algorithm = False
         self.data_structure = False
         self.codeforces_contest = False
+        if true_false == 'data_structure':
+            self.data_structure = True
+            self.value = 'data_structure'
+
+        if true_false == 'algo':
+            self.algorithm = True
+            self.value = 'algo'
+
+
         self.optimal_search = Search()
         # self.root = Tk()
         self.new_window = Frame(root)
@@ -36,36 +45,55 @@ class Tree:
         # self.back_Btn = Button(self.btn_entry_frame, text="back", relief='flat',bg='lemon chiffon')
         # self.back_Btn.grid(row=0, column=0, pady=10, padx=(5, 140))
 
-        # This is for main section -----------------------------------------------------------------------------------------
-
-        self.select_main = ttk.Combobox(self.btn_entry_frame, height=4, takefocus=True, background='white',
-                                                          font=('arial', 8, 'normal'), width=8, state='readonly')
-        self.select_main['value'] = ('data structures', 'algorithm', 'contest', 'question')
-
-        self.select_main.current()
-        self.select_main.grid(row=0, column=1, padx=(0, 2), pady=10, sticky=E)
-        self.select_main.bind('<<ComboboxSelected>>', self.callback)
 
         # For all data structure topic ------------------------------------------------------------------------------
-        self.select_DSA_topic = ttk.Combobox(self.btn_entry_frame, height=4, takefocus=True, background='white',
-                                                          font=('arial', 12, 'normal'), width=12, state='readonly')
-        self.select_DSA_topic['value'] = (
-                                            'data structures', 'chinese remainder theorem', 'number theory',
-                                            'strings', 'trees', 'two pointers', 'sortings', 'ternary search'
-                                            'matrices', 'probabilities', 'math', 'meet-in-the-middle', 'interactive',
-                                            'binary search', 'bitmasks', 'brute force', 'schedules', 'shortest paths',
-                                            'combinatorics', 'constructive algorithms', 'hashing',
-                                            'dfs and similar', 'divide and conquer', 'dp', 'graphs', 'greedy',
-                                            'dsu', 'expression parsing', 'fft', 'flows', 'games', 'geometry',
-                                            'graph matching', 'implementation', 'string suffix structures',
-                                        )
-
-        # self.select_DSA_topic.current()
-        self.select_DSA_topic.config(background='white')
-        self.select_DSA_topic.grid(row=0, column=2, padx=(0, 2), pady=10, sticky=E)
 
         self.text_entry = Entry(self.btn_entry_frame, width=47, relief='flat', font=('Times New Roman', 14, 'bold'), fg='red')
         self.text_entry.grid(row=0, column=3)
+
+
+
+        if self.value == 'data_structure':
+            # self.data_structure = True
+            self.text_entry.configure(state='readonly')
+            self.select_DSA_topic = ttk.Combobox(self.btn_entry_frame,
+                                                          font=('arial', 12, 'bold'), width=12, state='readonly')
+            self.select_DSA_topic['value'] = (
+                                                'data structures', 'chinese remainder theorem', 'number theory',
+                                                'strings', 'trees', 'two pointers',
+                                                'matrices', 'probabilities', 'math', 'meet-in-the-middle'
+                                            )
+
+            self.select_DSA_topic.current()
+            self.select_DSA_topic.grid(row=0, column=2, padx=(80, 2), pady=10, sticky=E)
+
+        elif self.value == 'algo':
+            # self.algorithm = True
+            self.text_entry.configure(state=DISABLED)
+            self.select_DSA_topic = ttk.Combobox(self.btn_entry_frame, font=('arial', 12, 'bold'), width=12,
+                                                                  state='readonly')
+            self.select_DSA_topic['value'] = (
+                                                'binary search', 'bitmasks', 'brute force',  'divide and conquer', 'dp',
+                                                'combinatorics', 'constructive algorithms', 'hashing',
+                                                'dfs and similar', 'string suffix structures',  'ternary search',
+                                                'dsu', 'expression parsing', 'schedules', 'shortest paths', 'sortings',
+                                                'fft', 'flows', 'games', 'geometry', 'graphs', 'greedy',
+                                                'graph matchings', 'implementation', 'interactive',
+                                            )
+
+            self.select_DSA_topic.current()
+            self.select_DSA_topic.grid(row=0, column=2, padx=(80, 2), pady=10, sticky=E)
+            self.text_entry.configure(state=DISABLED)
+
+        elif self.value in ['question', 'contest']:
+            # self.codeforces_contest = True
+            self.text_entry.configure(state=NORMAL)
+            self.select_DSA_topic = ttk.Combobox(self.btn_entry_frame, font=('arial', 12, 'bold'), width=12,
+                                                                  state=DISABLED)
+            self.select_DSA_topic['value'] = ()
+            self.select_DSA_topic.current()
+            self.select_DSA_topic.grid(row=0, column=2, padx=(80, 2), pady=10, sticky=E)
+
 
         # This is searching button ----------------------------------
         self.search = Image.open("images/loupe.png")
@@ -126,12 +154,11 @@ class Tree:
         self.tree.heading("A", text="Section A", anchor=CENTER)
         self.tree.heading("B", text="Section B", anchor=CENTER)
         self.tree.heading("C", text="Extra Section", anchor=CENTER)
-        self.tree.heading("D", text="Extra Section D", anchor=CENTER)
+        self.tree.heading("D", text="Extra Section", anchor=CENTER)
 
         self.tree['show'] = 'headings'
         self.tree.config(height=500)
         self.tree.pack(fill=BOTH, expand=1)
-
 
         # self.new_window.mainloop()
 
@@ -181,41 +208,46 @@ class Tree:
 
 
         # For better result =============================================================================================
-        result = self.optimal_search.for_problem(text)
-        # result = testing.for_problem(text)
-        count = 0
+        try:
+            result = self.optimal_search.for_problem(text)
 
-        # l[0] = A and l[1]= f
-        # I improved only first and last insert function      f'{j}'
-        self.tree.heading("A", text=f'Section {l[0]}', anchor=CENTER)
-        self.tree.heading("B", text=f"Section {l[1]}", anchor=CENTER)
+            # result = testing.for_problem(text)
+            count = 0
 
-        for a, f in zip(result[l[0]], result[l[1]]):
-            if count % 2 == 0:
-                # self.tree.insert(parent='', index='end',  text=[f'{str(a[1])}/{l[0]}', f'{str(f[1])}/{l[1]}'], values=(a[0], f[0], '', '', '', ''))
-                self.tree.insert(parent='', index='end',  text=f'{str(a[1])}/{l[0]}', values=(f'🌟{a[0]}', '', '', '', '', ''), tags=('evenrow',))
-            else:
-                self.tree.insert('', 'end', text=f'{str(f[1])}/{l[1]}', values=('', f'🌟{f[0]}', '', '', '', ''), tags=('oddrow',))
-            count += 1
-            self.tree.bind("<Double-1>", self.link_tree)
+            # l[0] = A and l[1]= f----------------------------------------------------------------
+            # I improved only first and last insert function      f'{j}'---------------------------
+            self.tree.heading("A", text=f'Section {l[0]}', anchor=CENTER)
+            self.tree.heading("B", text=f"Section {l[1]}", anchor=CENTER)
 
-
-        if len(result[l[0]]) > len(result[l[1]]):
-            for a in result[l[0]][count:]:
+            for a, f in zip(result[l[0]], result[l[1]]):
                 if count % 2 == 0:
-                    self.tree.insert(parent='', index='end', text=f'{str(a[1])}/{l[0]}', values=(f'🌟{a[0]}', '', '', '', '', ''), tags=('evenrow',))
+                    # self.tree.insert(parent='', index='end',  text=[f'{str(a[1])}/{l[0]}', f'{str(f[1])}/{l[1]}'], values=(a[0], f[0], '', '', '', ''))
+                    self.tree.insert(parent='', index='end',  text=f'{str(a[1])}/{l[0]}', values=(f'🌟{a[0]}', '', '', '', '', ''), tags=('evenrow',))
                 else:
-                    self.tree.insert(parent='', index='end', text=f'{str(a[1])}/{l[0]}', values=(f'🌟{a[0]}', '', '', '', '', ''), tags=('oddrow',))
-                    self.tree.bind("<Double-1>", self.link_tree)
+                    self.tree.insert('', 'end', text=f'{str(f[1])}/{l[1]}', values=('', f'🌟{f[0]}', '', '', '', ''), tags=('oddrow',))
                 count += 1
-        elif len(result[l[1]]) > len(result[l[0]]):
-            for f in result[l[1]][count:]:
-                if count % 2 == 0:
-                    self.tree.insert(parent='', index='end',  text=f'{str(f[1])}/{l[1]}', values=('', f'🌟{f[0]}', '', '', '', ''), tags=('evenrow',))
-                else:
-                    self.tree.insert(parent='', index='end',  text=f'{str(f[1])}/{l[1]}', values=('', f'🌟{f[0]}', '', '', '', ''), tags=('oddrow',))
                 self.tree.bind("<Double-1>", self.link_tree)
-                count += 1
+
+
+            if len(result[l[0]]) > len(result[l[1]]):
+                for a in result[l[0]][count:]:
+                    if count % 2 == 0:
+                        self.tree.insert(parent='', index='end', text=f'{str(a[1])}/{l[0]}', values=(f'🌟{a[0]}', '', '', '', '', ''), tags=('evenrow',))
+                    else:
+                        self.tree.insert(parent='', index='end', text=f'{str(a[1])}/{l[0]}', values=(f'🌟{a[0]}', '', '', '', '', ''), tags=('oddrow',))
+                        self.tree.bind("<Double-1>", self.link_tree)
+                    count += 1
+            elif len(result[l[1]]) > len(result[l[0]]):
+                for f in result[l[1]][count:]:
+                    if count % 2 == 0:
+                        self.tree.insert(parent='', index='end',  text=f'{str(f[1])}/{l[1]}', values=('', f'🌟{f[0]}', '', '', '', ''), tags=('evenrow',))
+                    else:
+                        self.tree.insert(parent='', index='end',  text=f'{str(f[1])}/{l[1]}', values=('', f'🌟{f[0]}', '', '', '', ''), tags=('oddrow',))
+                    self.tree.bind("<Double-1>", self.link_tree)
+                    count += 1
+
+        except:
+            messagebox.showerror("Connection Error", "Sorry, We currently facing Server error!")
 
 
     def link_tree(self,event):
@@ -230,66 +262,18 @@ class Tree:
         # self.new_window.forget(self.new_window)
         self.new_window.forget()
 
-    def callback(self, event):
-        event = self.select_main.get()
-
-        s = showinfo(
-            title='Selection',
-            message=f"you selected {event}"
-        )
-        if s == 'ok':
-            if event == 'data structures':
-                self.data_structure = True
-                self.text_entry.configure(state='readonly')
-                self.select_DSA_topic = ttk.Combobox(self.btn_entry_frame,
-                                                          font=('arial', 12, 'bold'), width=12, state='readonly')
-                self.select_DSA_topic['value'] = (
-                                                    'data structures', 'chinese remainder theorem', 'number theory',
-                                                    'strings', 'trees', 'two pointers',
-                                                    'matrices', 'probabilities', 'math', 'meet-in-the-middle'
-                                                    )
-
-                self.select_DSA_topic.current()
-                self.select_DSA_topic.grid(row=0, column=2, padx=(0, 2), pady=10, sticky=E)
-
-            elif event == 'algorithm':
-                self.algorithm = True
-                self.text_entry.configure(state=DISABLED)
-                self.select_DSA_topic = ttk.Combobox(self.btn_entry_frame, font=('arial', 12, 'bold'), width=12,
-                                                                  state='readonly')
-                self.select_DSA_topic['value'] = (
-                                                  'binary search', 'bitmasks', 'brute force',  'divide and conquer', 'dp',
-                                                    'combinatorics', 'constructive algorithms', 'hashing',
-                                                    'dfs and similar', 'string suffix structures',  'ternary search',
-                                                    'dsu', 'expression parsing', 'schedules', 'shortest paths', 'sortings',
-                                                    'fft', 'flows', 'games', 'geometry', 'graphs', 'greedy',
-                                                    'graph matchings', 'implementation', 'interactive',
-                                                )
-
-                self.select_DSA_topic.current()
-                self.select_DSA_topic.grid(row=0, column=2, padx=(0, 2), pady=10, sticky=E)
-                self.text_entry.configure(state=DISABLED)
-
-            elif event in ['question', 'contest']:
-                self.codeforces_contest = True
-                self.text_entry.configure(state=NORMAL)
-                self.select_DSA_topic = ttk.Combobox(self.btn_entry_frame, font=('arial', 12, 'bold'), width=12,
-                                                                  state=DISABLED)
-                self.select_DSA_topic['value'] = ()
-                self.select_DSA_topic.current()
-                self.select_DSA_topic.grid(row=0, column=2, padx=(0, 2), pady=10, sticky=E)
-
 
     def search_to_page(self):
 
         search_list = []
         search_list.clear()
 
-        section_of_search = self.select_main.get()
+        # section_of_search = self.select_main.get()
+        section_of_search = self.value
         types_of_search = self.select_DSA_topic.get()
         search_entry = self.text_entry.get()
 
-        self.select_main.current()
+
         self.select_DSA_topic.current()
         self.text_entry.delete('0', tk.END)
 
