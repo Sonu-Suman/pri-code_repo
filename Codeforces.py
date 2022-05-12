@@ -5,7 +5,7 @@ from PIL import Image, ImageTk
 from db import SignInAndSignUp
 from codeproject.hello import RoundedButton
 from tree import Tree
-
+from Contest import Window
 
 
 class Graphics:
@@ -115,11 +115,17 @@ class Graphics:
 
 
     def contest_page(self):
-        pass
+        if self.contest_to:
+            Window(self.root)
+        else:
+            messagebox.showwarning("Invalid Access", "First you Log in!")
 
 
     def question_page(self):
-        pass
+        if self.question_to:
+            Window(self.root)
+        else:
+            messagebox.showwarning("Invalid Access", "First you Log in!")
 
 
     def algorithm_page(self):
@@ -168,7 +174,6 @@ class Graphics:
         email = self.user_email.get()
         password = self.user_password.get()
         print(email, password)
-        # Tree(self.root)
         try:
             self.db.login(email, password)
             messagebox.showinfo("Successful", "Successfully logged in\nNow you can access these features")
@@ -184,28 +189,6 @@ class Graphics:
 
         self.user_email.delete(0, tk.END)
         self.user_password.delete(0, tk.END)
-
-
-
-    # def Login(self):
-    #     email = self.user_email.get()
-    #     password = self.user_password.get()
-    #     print(email, password)
-    #     # Tree(self.root)
-    #     try:
-    #         self.db.login(email, password)
-    #         messagebox.showinfo("Successful", "Successfully logged in")
-    #         # self.root.forget(self.root)
-    #         self.user_email.delete(0, tk.END)
-    #         self.user_password.delete(0, tk.END)
-    #         Tree(self.root)
-    #     except:
-    #         messagebox.showerror("Invalid", "Your enter credential is invalid!")
-    #
-    #     self.user_email.delete(0, tk.END)
-    #     self.user_password.delete(0, tk.END)
-
-
 
 
     def Signup_frame(self):

@@ -12,9 +12,9 @@ from result import Search
 class Window:
     def __init__(self, root):
         self.optimal_search = Search()
-        self.algorithm = False
         self.data_structure = False
-        self.codeforces_contest = False
+        self.Q_to_contest = False
+        self.all_Question_from_contest = False
         self.new_window = Frame(root, bg='lemon chiffon')
         # new_window.grid_size()
         self.new_window.pack()
@@ -40,41 +40,20 @@ class Window:
         # self.setting_button3.pack()
 
         self.back_button1.grid(row=0, column=0, pady=10, padx=(5, 10))
-        self.search_button2.grid(row=0, column=4, pady=10, padx=(5, 150), sticky=W)
-        self.setting_button3.grid(row=0, column=5, pady=10)
+        self.search_button2.grid(row=0, column=3, pady=10, padx=(5, 150), sticky=W)
+        self.setting_button3.grid(row=0, column=4, pady=10, padx=(20, 10))
 
 
         self.select_four_search_combo = ttk.Combobox(self.new_window,
                                                       font=('arial', 12, 'bold'), width=8, height=30, state='readonly')
-        self.select_four_search_combo['value'] = ('ds', 'algo', 'contest', 'question')
+        self.select_four_search_combo['value'] = ('contest', 'question')
         self.select_four_search_combo.current(0)
-        self.select_four_search_combo.grid(row=0, column=1, padx=(20, 0), sticky=E)
+        self.select_four_search_combo.grid(row=0, column=1, padx=(100, 0), sticky=E)
         self.select_four_search_combo.bind('<<ComboboxSelected>>', self.callback)
 
 
-        self.select_combo_dsa_search = StringVar()
-        self.select_DSA_topic_search_combo = ttk.Combobox(self.new_window, textvariable=self.select_combo_dsa_search,
-                                                          font=('arial', 13, 'bold'), width=12, state='readonly')
-        self.select_DSA_topic_search_combo['value'] = (
-                                                        'data structures', 'chinese remainder theorem', 'number theory',
-                                                             'strings', 'trees', 'two pointers',
-                                                            'matrices', 'probabilities', 'math', 'meet-in-the-middle',
-                                                            'binary search', 'bitmasks', 'brute force',
-                                                                'combinatorics', 'constructive algorithms', 'hashing',
-                                                                 'dfs and similar', 'divide and conquer', 'dp',
-                                                                 'dsu', 'expression parsing',
-                                                                'fft', 'flows', 'games', 'geometry', 'graphs', 'greedy',
-                                                                'graph matching', 'implementation', 'interactive',
-                                                                 'schedules', 'shortest paths', 'sortings',
-                                                                'string suffix structures',  'ternary search'
-                                                        )
-
-        self.select_DSA_topic_search_combo.current()
-        self.select_DSA_topic_search_combo.grid(row=0, column=2, padx=(0, 2), pady=10, sticky=E)
-
-
-        self.entry = Entry(self.new_window, font=('Times New Roman', 16, 'bold'), width=45)
-        self.entry.grid(row=0, column=3, pady=10, sticky=W)
+        self.entry = Entry(self.new_window, text='hello', font=('Times New Roman', 16, 'bold'), width=50)
+        self.entry.grid(row=0, column=2, pady=10, sticky=W)
 
 
         title2 = Label(self.new_window, bd=5, bg='lemon chiffon', width=30, font=('Times New Roman', 16, 'bold'))
@@ -156,49 +135,7 @@ class Window:
             title='Selection',
             message=f"you selected {event}"
         )
-        if s == 'ok':
-            if event == 'ds':
-                self.data_structure = True
-                self.entry.configure(state=DISABLED)
-                self.select_DSA_topic_search_combo = ttk.Combobox(self.new_window,
-                                                          font=('arial', 12, 'bold'), width=12, state='readonly')
-                self.select_DSA_topic_search_combo['value'] = (
-                                                            'data structures', 'chinese remainder theorem', 'number theory',
-                                                             'strings', 'trees', 'two pointers',
-                                                            'matrices', 'probabilities', 'math', 'meet-in-the-middle'
-                                                            )
 
-                self.select_DSA_topic_search_combo.current(0)
-                self.select_DSA_topic_search_combo.grid(row=0, column=2, padx=(0, 2), pady=10, sticky=E)
-
-            elif event == 'algo':
-                self.algorithm = True
-                self.entry.configure(state=DISABLED)
-                self.select_DSA_topic_search_combo = ttk.Combobox(self.new_window, font=('arial', 12, 'bold'), width=12,
-                                                                  state='readonly')
-                self.select_DSA_topic_search_combo['value'] = (
-                                                                'binary search', 'bitmasks', 'brute force',
-                                                                'combinatorics', 'constructive algorithms', 'hashing',
-                                                                 'dfs and similar', 'divide and conquer', 'dp',
-                                                                 'dsu', 'expression parsing',
-                                                                'fft', 'flows', 'games', 'geometry', 'graphs', 'greedy',
-                                                                'graph matchings', 'implementation', 'interactive',
-                                                                 'schedules', 'shortest paths', 'sortings',
-                                                                'string suffix structures',  'ternary search',
-                                                            )
-
-                self.select_DSA_topic_search_combo.current(0)
-                self.select_DSA_topic_search_combo.grid(row=0, column=2, padx=(0, 2), pady=10, sticky=E)
-                self.entry.configure(state=DISABLED)
-
-            elif event in ['question', 'contest']:
-                self.codeforces_contest = True
-                self.entry.configure(state=NORMAL)
-                self.select_DSA_topic_search_combo = ttk.Combobox(self.new_window, font=('arial', 12, 'bold'), width=12,
-                                                                  state=DISABLED)
-                self.select_DSA_topic_search_combo['value'] = ()
-                self.select_DSA_topic_search_combo.current()
-                self.select_DSA_topic_search_combo.grid(row=0, column=2, padx=(0, 2), pady=10, sticky=E)
 
     def search_to_page(self):
         search_list = []
@@ -206,7 +143,6 @@ class Window:
         self.search_result_window.delete('1.0', tk.END)
 
         section_of_search = self.select_four_search_combo.get()
-        types_of_search = self.select_DSA_topic_search_combo.get()
         search_entry = self.entry.get()
 
         # if not self.data_structure:
@@ -216,26 +152,16 @@ class Window:
 
         if self.data_structure:
             self.select_four_search_combo.current(0)
-            self.select_DSA_topic_search_combo.current(0)
-        if self.algorithm:
-            self.select_four_search_combo.current(0)
-            self.select_DSA_topic_search_combo.current(0)
-        elif self.codeforces_contest:
+        elif self.Q_to_contest:
             self.select_four_search_combo.current(0)
             self.entry.delete(0, tk.END)
 
-        if self.data_structure:
-            search_list.append(section_of_search)
-            search_list.append(types_of_search)
-        elif self.algorithm:
-            search_list.append(section_of_search)
-            search_list.append(types_of_search)
-        elif self.codeforces_contest:
+        if self.Q_to_contest:
             search_list.append(section_of_search)
             search_list.append(search_entry)
 
         if search_list is not []:
-            if len(search_list) == 2:
+            if len(search_list) == 1:
                 self.search_result_window.configure(state=NORMAL)
                 self.search_result_window.insert('1.0', self.optimal_search.for_problem(search_list[1]))
                 # self.optimal_search.for_problem(search_list[1])
@@ -245,7 +171,7 @@ class Window:
         else:
             messagebox.showwarning("Search Empty", "Actually your search list is empty")
 
-        print(search_list[1])
+        print(search_list[0])
 
 #
 # class Search:

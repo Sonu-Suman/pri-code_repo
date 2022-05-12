@@ -4,12 +4,13 @@ import time
 import random
 import hashlib
 import json
+import Secerets
 
 class Search:
     def __init__(self):
         self.base_url = 'https://codeforces.com/api/'
-        self.api_key = 'apiKey=ee72966bd403aee419adc7e99a7a19c010e76530'
-        self.secret_key = 'd7cd8464c4433e0424978dc6eeadf26478d33247'
+        self.api_key = Secerets.API_KEY
+        self.secret_key = Secerets.SECRET_KEY
 
     # ==========================================This is complete ====================================================
     def user_info(self, handle):
